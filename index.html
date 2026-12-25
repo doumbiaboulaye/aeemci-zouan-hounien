@@ -1,462 +1,603 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Site officiel de l'AEEMCI Sous-Comité Zouan-Hounien">
-    <title>AEEMCI | Sous-Comité Zouan-Hounien</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f8f5;
-            color: #26352b;
-            line-height: 1.7;
-        }
-
-        header {
-            background: #075c36;
-            color: white;
-            padding: 22px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .logo h1 {
-            font-size: 30px;
-            letter-spacing: 2px;
-        }
-
-        .logo p {
-            font-size: 11px;
-            letter-spacing: 1px;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        nav a:hover { color: #e5c36c; }
-
-        .hero {
-            min-height: 430px;
-            padding: 85px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, #087443, #063d29);
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sur-titre {
-            color: #e8cd80;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .hero h2 {
-            font-size: 42px;
-            margin: 15px 0 5px;
-        }
-
-        .hero h3 {
-            font-size: 23px;
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin-bottom: 20px;
-        }
-
-        .bouton {
-            display: inline-block;
-            background: #e3bd62;
-            color: #153c29;
-            padding: 12px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .section {
-            padding: 65px 7%;
-            text-align: center;
-        }
-
-        .section h2 {
-            color: #087443;
-            font-size: 29px;
-            margin-bottom: 22px;
-        }
-
-        .section p {
-            max-width: 800px;
-            margin: 10px auto;
-        }
-
-        .cartes {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-            margin-top: 30px;
-        }
-
-        .carte {
-            background: white;
-            padding: 28px 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-            border-bottom: 4px solid #087443;
-        }
-
-        .carte h3 {
-            color: #087443;
-            margin-bottom: 12px;
-        }
-
-        .galerie img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-
-        .galerie .carte { overflow: hidden; }
-
-        #formInscription {
-            max-width: 550px;
-            margin: 25px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 12px;
-            text-align: left;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-        }
-
-        #formInscription label {
-            display: block;
-            margin-top: 13px;
-            font-weight: bold;
-        }
-
-        #formInscription input,
-        #formInscription textarea {
-            width: 100%;
-            padding: 12px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        #formInscription button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 13px;
-            background: #087443;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        #formInscription button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        #messageForm {
-            text-align: center;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        footer {
-            background: #063d29;
-            color: white;
-            text-align: center;
-            padding: 28px 15px;
-            font-size: 14px;
-        }
-
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 12px;
-            }
-
-            nav a { font-size: 13px; }
-
-            .hero {
-                min-height: 380px;
-                padding: 65px 18px;
-            }
-
-            .hero h2 { font-size: 30px; }
-            .hero h3 { font-size: 19px; }
-
-            .section { padding: 45px 18px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Site officiel de l'AEEMCI Sous-Comité Zouan-Hounien">
+<title>AEEMCI | Sous-Comité Zouan-Hounien</title>
+<link rel="icon" href="logo-local.png">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:Arial,sans-serif; background:#f5f8f5; color:#26352b; line-height:1.7; }
+header { position:sticky; top:0; z-index:100; background:#063d29; color:white; padding:10px 5%; display:flex; justify-content:space-between; align-items:center; }
+.marque { display:flex; align-items:center; gap:12px; }
+.marque img { width:52px; height:52px; border-radius:50%; object-fit:cover; background:white; }
+.marque h1 { font-size:20px; letter-spacing:2px; line-height:1.2; }
+.marque p { font-size:10px; letter-spacing:1px; color:#e8cd80; }
+#btnMenu { background:none; border:none; color:white; font-size:30px; cursor:pointer; }
+nav { display:none; position:absolute; top:100%; left:0; right:0; background:#063d29; flex-direction:column; padding:10px 5% 20px; }
+nav.ouvert { display:flex; }
+nav a { color:white; text-decoration:none; font-weight:bold; padding:12px 0; border-bottom:1px solid #ffffff22; }
+nav a:hover { color:#e8cd80; }
+.hero { text-align:center; color:white; padding:70px 20px 60px; background:linear-gradient(rgba(6,61,41,.88),rgba(6,61,41,.75)),url("rencontre.jpg") center/cover; }
+.hero img { width:130px; height:130px; border-radius:50%; object-fit:cover; background:white; border:4px solid #e3bd62; }
+.sur-titre { color:#e8cd80; font-size:12px; font-weight:bold; letter-spacing:2px; margin-top:18px; }
+.hero h2 { font-size:34px; line-height:1.25; margin:12px auto; max-width:700px; }
+.hero p.slogan { max-width:600px; margin:0 auto 26px; }
+.boutons { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.bouton { display:inline-block; padding:13px 26px; border-radius:30px; text-decoration:none; font-weight:bold; }
+.bouton-or { background:#e3bd62; color:#153c29; }
+.bouton-blanc { border:2px solid white; color:white; }
+.piliers { display:grid; grid-template-columns:repeat(2,1fr); background:white; }
+.pilier { text-align:center; padding:22px 10px; border-bottom:3px solid #e3bd62; }
+.pilier strong { display:block; color:#087443; font-size:18px; }
+.pilier span { font-size:13px; }
+.section { padding:60px 6%; text-align:center; }
+.section h2 { color:#087443; font-size:28px; margin-bottom:8px; }
+.trait { width:70px; height:4px; background:#e3bd62; border-radius:2px; margin:0 auto 24px; }
+.section > p { max-width:780px; margin:10px auto; }
+.fond-vert { background:#eaf3ec; }
+.apropos-flex { display:grid; gap:26px; align-items:center; max-width:1000px; margin:0 auto; text-align:left; }
+.apropos-flex img.photo { width:100%; border-radius:16px; }
+.logo-national { width:90px; display:block; margin:18px auto 0; }
+.cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; margin-top:10px; text-align:left; }
+.carte { background:white; padding:26px 22px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,.07); border-top:4px solid #e3bd62; }
+.carte h3 { color:#087443; margin-bottom:10px; }
+.carte .date { color:#999; font-size:13px; margin-bottom:8px; }
+.galerie .carte { padding:10px; border-top:none; }
+.galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; }
+.bloc-titre { color:#063d29; font-size:22px; margin:38px 0 4px; }
+.membre { text-align:center; }
+.membre .rond { width:90px; height:90px; border-radius:50%; background:#087443; color:white; font-size:32px; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+.membre .poste { color:#b8912f; font-weight:bold; font-size:14px; }
+.membre img.photo-membre { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #e3bd62; margin:0 auto 14px; display:none; }
+.boite { max-width:560px; margin:10px auto; padding:24px; background:white; border-radius:16px; text-align:left; box-shadow:0 4px 16px rgba(0,0,0,.07); }
+.boite label { display:block; margin-top:14px; font-weight:bold; }
+.boite input, .boite textarea { width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+.boite button { width:100%; margin-top:16px; padding:13px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
+.boite button:disabled { opacity:.6; }
+.boite .rouge { background:#b3261e; }
+.message { text-align:center; font-weight:bold; margin-top:14px; }
+.demande { border:1px solid #ddd; border-radius:10px; padding:12px; margin-top:10px; }
+.demande img { width:100%; height:140px; object-fit:cover; border-radius:10px; }
+.bouton-whatsapp { display:inline-block; background:#25d366; color:white; padding:14px 30px; border-radius:30px; text-decoration:none; font-weight:bold; margin:16px 0; }
+footer { background:#063d29; color:white; text-align:center; padding:34px 15px; font-size:14px; }
+footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; background:white; margin-bottom:12px; }
+#zoneRecadrage { display:none; text-align:center; margin-top:14px; }
+#rondRecadrage { width:240px; height:240px; border-radius:50%; overflow:hidden; margin:0 auto; border:3px solid #e3bd62; position:relative; touch-action:none; background:#eee; }
+#imgRecadrage { position:absolute; max-width:none; cursor:grab; }
+@media (min-width:800px) {
+  #btnMenu { display:none; }
+  nav { display:flex; position:static; flex-direction:row; gap:22px; padding:0; background:none; }
+  nav a { border:none; padding:0; font-size:14px; }
+  .hero h2 { font-size:46px; }
+  .piliers { grid-template-columns:repeat(4,1fr); }
+  .apropos-flex { grid-template-columns:1fr 1fr; }
+}
+</style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">
-        <h1>AEEMCI</h1>
-        <p>SOUS-COMITÉ ZOUAN-HOUNIEN</p>
+  <div class="marque">
+    <img src="logo-local.png" alt="Logo AEEMCI Zouan-Hounien">
+    <div>
+      <h1>AEEMCI</h1>
+      <p>SOUS-COMITÉ ZOUAN-HOUNIEN</p>
     </div>
-
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
-        <a href="#activites">Activités</a>
-        <a href="#galerie">Galerie</a>
-        <a href="#inscription">Inscription</a>
-        <a href="#actualites">Actualités</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  </div>
+  <button id="btnMenu" aria-label="Ouvrir le menu">☰</button>
+  <nav id="menu">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#activites">Activités</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#bureau">Le Bureau</a>
+    <a href="#inscription">Inscription</a>
+    <a href="#responsable">Responsable</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
+<section id="accueil" class="hero">
+  <img src="logo-local.png" alt="Logo du Sous-Comité Zouan-Hounien">
+  <p class="sur-titre">BIENVENUE SUR NOTRE SITE OFFICIEL</p>
+  <h2>Unis dans la foi, engagés dans le savoir</h2>
+  <p class="slogan">Au service de la communauté, le Sous-Comité de Zouan-Hounien accompagne les élèves et étudiants musulmans dans leur épanouissement intellectuel, moral et spirituel.</p>
+  <div class="boutons">
+    <a href="#inscription" class="bouton bouton-or">Rejoindre l'AEEMCI</a>
+    <a href="#apropos" class="bouton bouton-blanc">Découvrir</a>
+  </div>
+</section>
 
-    <section id="accueil" class="hero">
-        <p class="sur-titre">BIENVENUE SUR NOTRE SITE OFFICIEL</p>
-        <h2>Bienvenue à l'AEEMCI</h2>
-        <h3>Sous-Comité Zouan-Hounien</h3>
-        <p>
-            Unis dans la foi, engagés dans le savoir,
-            au service de la communauté.
-        </p>
-        <a href="#apropos" class="bouton">
-            Découvrir notre association
-        </a>
-    </section>
-
-    <section id="apropos" class="section">
-        <h2>Qui sommes-nous ?</h2>
-        <p>
-            L'Association des Élèves et Étudiants Musulmans
-            de Côte d'Ivoire (AEEMCI) est un cadre
-            d'éducation, de formation et de fraternité.
-        </p>
-        <p>
-            Notre sous-comité de Zouan-Hounien œuvre
-            pour l'épanouissement intellectuel, moral
-            et spirituel de ses membres.
-        </p>
-    </section>
-
-    <section id="activites" class="section">
-        <h2>Nos activités</h2>
-        <div class="cartes">
-            <article class="carte">
-                <h3>Formation</h3>
-                <p>Des activités éducatives et des formations pour nos membres.</p>
-            </article>
-
-            <article class="carte">
-                <h3>Conférences</h3>
-                <p>Des rencontres pour apprendre, réfléchir et partager.</p>
-            </article>
-
-            <article class="carte">
-                <h3>Solidarité</h3>
-                <p>Des actions fraternelles au service de la communauté.</p>
-            </article>
-        </div>
-    </section>
-
-    <section id="galerie" class="section">
-        <h2>Notre galerie photos</h2>
-        <p>Découvrez les moments forts de notre sous-comité.</p>
-
-<div class="cartes galerie">
-    <article class="carte">
-        <img src="rencontre.jpg" alt="Rencontre AEEMCI">
-        <h3>Nos rencontres</h3>
-    </article>
-
-    <article class="carte">
-        <img src="formation.jpg" alt="Formation AEEMCI">
-        <h3>Nos formations</h3>
-    </article>
-
-    <article class="carte">
-        <img src="evenement.jpg" alt="Événement AEEMCI">
-        <h3>Nos événements</h3>
-    </article>
+<div class="piliers">
+  <div class="pilier"><strong>Foi</strong><span>Spiritualité</span></div>
+  <div class="pilier"><strong>Savoir</strong><span>Formation</span></div>
+  <div class="pilier"><strong>Fraternité</strong><span>Entraide</span></div>
+  <div class="pilier"><strong>Service</strong><span>Communauté</span></div>
 </div>
 
-    </section>
+<section id="apropos" class="section">
+  <h2>Qui sommes-nous ?</h2>
+  <div class="trait"></div>
+  <div class="apropos-flex">
+    <img class="photo" src="formation.jpg" alt="Formation de l'AEEMCI Zouan-Hounien" loading="lazy">
+    <div>
+      <p>L'Association des Élèves et Étudiants Musulmans de Côte d'Ivoire (AEEMCI) est un cadre d'éducation, de formation et de fraternité, présent dans les établissements du pays depuis 1975.</p>
+      <p>Notre Sous-Comité de Zouan-Hounien œuvre pour l'épanouissement intellectuel, moral et spirituel de ses membres, à travers des cours, des formations et des actions au service de la communauté.</p>
+      <img class="logo-national" src="logo-national.png" alt="Logo national de l'AEEMCI" loading="lazy">
+    </div>
+  </div>
+</section>
 
-    <section id="inscription" class="section">
-        <h2>Inscription des membres</h2>
-        <p>
-            Remplissez ce formulaire pour demander
-            votre inscription à l'AEEMCI.
-        </p>
+<section id="activites" class="section fond-vert">
+  <h2>Nos activités</h2>
+  <div class="trait"></div>
+  <div class="cartes" id="liste-activites"><p>Chargement des activités...</p></div>
+</section>
 
-        <form id="formInscription">
-            <label for="nom">Nom et prénoms</label>
-            <input type="text" id="nom" required
-                placeholder="Votre nom complet">
+<section id="galerie" class="section">
+  <h2>Notre galerie photos</h2>
+  <div class="trait"></div>
+  <p>Découvrez les moments forts de notre sous-comité.</p>
+  <div class="cartes galerie" id="liste-photos"><p>Chargement des photos...</p></div>
+</section>
 
-            <label for="email">Adresse e-mail</label>
-            <input type="email" id="email" required
-                placeholder="Votre adresse e-mail">
+<section id="bureau" class="section fond-vert">
+  <h2>Le Bureau</h2>
+  <div class="trait"></div>
 
-            <label for="telephone">Numéro de téléphone</label>
-            <input type="tel" id="telephone" required
-                placeholder="Votre numéro">
+  <h3 class="bloc-titre">Présidence</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-president">A</div><img class="photo-membre" id="photo-president" alt="Photo du Président"><h3>Doumbia Aboulaye</h3><p class="poste">Président du Sous-Comité</p></article>
+    <article class="carte membre"><div class="rond" id="rond-vice">C</div><img class="photo-membre" id="photo-vice" alt="Photo du Vice-Président"><h3>Cissé Hamed</h3><p class="poste">Vice-Président</p></article>
+    <article class="carte membre"><div class="rond" id="rond-vice2">?</div><img class="photo-membre" id="photo-vice2" alt="Photo du 2e Vice-Président"><h3>À compléter</h3><p class="poste">2e Vice-Président</p></article>
+    <article class="carte membre"><div class="rond" id="rond-vicefemme">?</div><img class="photo-membre" id="photo-vicefemme" alt="Photo de la Vice-Présidente"><h3>À compléter</h3><p class="poste">Vice-Présidente</p></article>
+  </div>
 
-            <label for="etablissement">Établissement scolaire</label>
-            <input type="text" id="etablissement" required
-                placeholder="Nom de votre établissement">
+  <h3 class="bloc-titre">Secrétariat</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-secretaire">F</div><img class="photo-membre" id="photo-secretaire" alt="Photo du Secrétaire général"><h3>Fofona Oumar</h3><p class="poste">Secrétaire général</p></article>
+    <article class="carte membre"><div class="rond" id="rond-secretaireadj1">S</div><img class="photo-membre" id="photo-secretaireadj1" alt="Photo du Secrétaire général adjoint"><h3>Sanogo Yayouss</h3><p class="poste">Secrétaire général adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-secretaireadj2">N</div><img class="photo-membre" id="photo-secretaireadj2" alt="Photo du Secrétaire général adjoint"><h3>Noukouho</h3><p class="poste">Secrétaire général adjoint</p></article>
+  </div>
 
-            <label for="classe">Niveau ou classe</label>
-            <input type="text" id="classe" required
-                placeholder="Exemple : 2nde C">
+  <h3 class="bloc-titre">DMO</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-dmo">D</div><img class="photo-membre" id="photo-dmo" alt="Photo de la DMO"><h3>Doucouré Mariam</h3><p class="poste">DMO</p></article>
+    <article class="carte membre"><div class="rond" id="rond-dmoadj1">K</div><img class="photo-membre" id="photo-dmoadj1" alt="Photo du DMO adjoint"><h3>Koné Zié Karim</h3><p class="poste">DMO adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-dmoadj2">?</div><img class="photo-membre" id="photo-dmoadj2" alt="Photo du DMO adjoint"><h3>À compléter</h3><p class="poste">DMO adjoint</p></article>
+  </div>
 
-            <label for="localite">Localité</label>
-            <input type="text" id="localite" required
-                placeholder="Votre localité">
+  <h3 class="bloc-titre">Délégués culturels</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-culturel">S</div><img class="photo-membre" id="photo-culturel" alt="Photo du Délégué culturel"><h3>Soumahoro</h3><p class="poste">Délégué culturel</p></article>
+    <article class="carte membre"><div class="rond" id="rond-cultureladj1">F</div><img class="photo-membre" id="photo-cultureladj1" alt="Photo du Délégué culturel adjoint"><h3>Fané Souleymane</h3><p class="poste">Délégué culturel adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-cultureladj2">?</div><img class="photo-membre" id="photo-cultureladj2" alt="Photo du Délégué culturel adjoint"><h3>À compléter</h3><p class="poste">Délégué culturel adjoint</p></article>
+  </div>
 
-            <button type="submit" id="boutonEnvoi">
-                Envoyer ma demande
-            </button>
+  <h3 class="bloc-titre">Délégués sociaux</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-social">S</div><img class="photo-membre" id="photo-social" alt="Photo du Délégué social"><h3>Soro Souleymane</h3><p class="poste">Délégué social</p></article>
+    <article class="carte membre"><div class="rond" id="rond-socialadj">K</div><img class="photo-membre" id="photo-socialadj" alt="Photo du Délégué social adjoint"><h3>Koné Moustapha</h3><p class="poste">Délégué social adjoint</p></article>
+  </div>
 
-            <p id="messageForm" role="status"></p>
-        </form>
+  <h3 class="bloc-titre">Trésorerie</h3>
+  <div class="cartes">
+    <article class="carte membre"><div class="rond" id="rond-tresoriere">D</div><img class="photo-membre" id="photo-tresoriere" alt="Photo de la Trésorière générale"><h3>Diallo Mariam</h3><p class="poste">Trésorière générale</p></article>
+    <article class="carte membre"><div class="rond" id="rond-tresoriereadj">T</div><img class="photo-membre" id="photo-tresoriereadj" alt="Photo de la Trésorière générale adjointe"><h3>Tante Fatoumata</h3><p class="poste">Trésorière générale adjointe</p></article>
+  </div>
+</section>
 
-        <p>Votre demande sera examinée par un responsable.</p>
-    </section>
+<section id="inscription" class="section">
+  <h2>Rejoindre l'AEEMCI</h2>
+  <div class="trait"></div>
+  <p>Remplissez ce formulaire pour demander votre inscription. Votre demande sera examinée par un responsable.</p>
+  <form id="formInscription" class="boite">
+    <label for="nom">Nom et prénoms</label>
+    <input type="text" id="nom" required placeholder="Votre nom complet">
+    <label for="email">Adresse e-mail</label>
+    <input type="email" id="email" required placeholder="Votre adresse e-mail">
+    <label for="telephone">Numéro de téléphone</label>
+    <input type="tel" id="telephone" required placeholder="Votre numéro">
+    <label for="etablissement">Établissement scolaire</label>
+    <input type="text" id="etablissement" required placeholder="Nom de votre établissement">
+    <label for="classe">Niveau ou classe</label>
+    <input type="text" id="classe" required placeholder="Exemple : 2nde C">
+    <label for="localite">Localité</label>
+    <input type="text" id="localite" required placeholder="Votre localité">
+    <button type="submit" id="boutonEnvoi">Envoyer ma demande</button>
+    <p id="messageForm" class="message" role="status"></p>
+  </form>
+</section>
 
-    <section id="actualites" class="section">
-        <h2>Nos actualités</h2>
-        <p>
-            Retrouvez ici les informations, annonces
-            et événements de notre association.
-        </p>
-    </section>
+<section id="responsable" class="section fond-vert">
+  <h2>Espace responsable</h2>
+  <div class="trait"></div>
+  <form id="formConnexion" class="boite">
+    <label for="emailResp">E-mail du responsable</label>
+    <input type="email" id="emailResp" required>
+    <label for="mdpResp">Mot de passe</label>
+    <input type="password" id="mdpResp" required>
+    <button type="submit">Se connecter</button>
+  </form>
+  <div id="panneauResp" class="boite" style="display:none">
+    <h3>Publier une activité</h3>
+    <label for="titreAct">Titre</label>
+    <input type="text" id="titreAct">
+    <label for="descAct">Description</label>
+    <textarea id="descAct" rows="3"></textarea>
+    <button id="btnAct" type="button">Publier l'activité</button>
+    <h3 style="margin-top:26px">Ajouter une photo</h3>
+    <input type="file" id="photoResp" accept="image/*">
+    <button id="btnPhoto" type="button">Envoyer la photo</button>
+    <h3 style="margin-top:26px">Photo d'un membre du bureau</h3>
+    <label for="posteBureau">Membre</label>
+    <select id="posteBureau" style="width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:15px;">
+      <option value="president">Président, Doumbia Aboulaye</option>
+      <option value="vice">Vice-Président, Cissé Hamed</option>
+      <option value="vice2">2e Vice-Président, à compléter</option>
+      <option value="vicefemme">Vice-Présidente, à compléter</option>
+      <option value="secretaire">Secrétaire général, Fofona Oumar</option>
+      <option value="secretaireadj1">Secrétaire général adjoint, Sanogo Yayouss</option>
+      <option value="secretaireadj2">Secrétaire général adjoint, Noukouho</option>
+      <option value="dmo">DMO, Doucouré Mariam</option>
+      <option value="dmoadj1">DMO adjoint, Koné Zié Karim</option>
+      <option value="dmoadj2">DMO adjoint, à compléter</option>
+      <option value="culturel">Délégué culturel, Soumahoro</option>
+      <option value="cultureladj1">Délégué culturel adjoint, Fané Souleymane</option>
+      <option value="cultureladj2">Délégué culturel adjoint, à compléter</option>
+      <option value="social">Délégué social, Soro Souleymane</option>
+      <option value="socialadj">Délégué social adjoint, Koné Moustapha</option>
+      <option value="tresoriere">Trésorière générale, Diallo Mariam</option>
+      <option value="tresoriereadj">Trésorière générale adjointe, Tante Fatoumata</option>
+    </select>
+    <input type="file" id="photoBureau" accept="image/*">
+    <div id="zoneRecadrage">
+      <p>Déplace la photo avec le doigt, puis ajuste le zoom :</p>
+      <div id="rondRecadrage"><img id="imgRecadrage" alt="Aperçu de la photo"></div>
+      <label for="zoomBureau">Zoom</label>
+      <input type="range" id="zoomBureau" min="1" max="3" step="0.01" value="1">
+    </div>
+    <button id="btnBureau" type="button">Envoyer la photo du membre</button>
+    <h3 style="margin-top:26px">Mes activités publiées</h3>
+    <div id="listeGestionAct">Chargement...</div>
+    <h3 style="margin-top:26px">Mes photos publiées</h3>
+    <div id="listeGestionPhotos">Chargement...</div>
+    <h3 style="margin-top:26px">Demandes d'inscription</h3>
+    <div id="listeDemandes">Chargement...</div>
+    <button id="btnDeco" class="rouge" type="button">Se déconnecter</button>
+  </div>
+  <p id="msgResp" class="message"></p>
+</section>
 
-    <section id="contact" class="section">
-        <h2>Nous contacter</h2>
-        <p>Localité : Zouan-Hounien</p>
-        <p>Téléphone : 0574050872</p>
-        <p>Email : doumbiaaboulaye2508@gmail.com</p>
-    </section>
-
+<section id="contact" class="section">
+  <h2>Nous contacter</h2>
+  <div class="trait"></div>
+  <p>Une question, une demande d'information ? Écrivez-nous sur WhatsApp.</p>
+  <a class="bouton-whatsapp" href="https://wa.me/2250574050872" target="_blank" rel="noopener">💬 Discuter sur WhatsApp</a>
+  <p>AEEMCI, Sous-Comité de Zouan-Hounien</p>
+</section>
 </main>
 
 <footer>
-    <p>© 2026 AEEMCI Sous-Comité Zouan-Hounien</p>
-    <p>Ensemble pour apprendre, servir et grandir dans la foie.</p>
+  <img src="logo-local.png" alt="Logo AEEMCI" loading="lazy">
+  <p><strong>AEEMCI</strong> | Sous-Comité Zouan-Hounien</p>
+  <p>Unis dans la foi, engagés dans le savoir.</p>
+  <p style="color:#d4af37; font-weight:bold; margin-top:8px;">AEEMCI, pour une identité islamique !</p>
 </footer>
 
-<!-- Connexion à Supabase -->
-<script type="module">
-    import { createClient }
-    from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    // Remplace ces deux valeurs par celles de TON projet Supabase
-    const SUPABASE_URL = "https://jjdpxrlioshmknkcpsjk.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_Qi0KLibUAqv2Vbx4Xbd0vQ_A_J4k93k";
-
-    const supabase = createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
-    const formulaire = document.getElementById("formInscription");
-    const bouton = document.getElementById("boutonEnvoi");
-    const message = document.getElementById("messageForm");
-
-    formulaire.addEventListener("submit", async function(e) {
-        e.preventDefault();
-
-        bouton.disabled = true;
-        bouton.textContent = "Envoi en cours...";
-        message.textContent = "";
-
-        const nom = document.getElementById("nom").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const telephone = document.getElementById("telephone").value.trim();
-        const etablissement = document.getElementById("etablissement").value.trim();
-        const classe = document.getElementById("classe").value.trim();
-        const localite = document.getElementById("localite").value.trim();
-
-        const details = "Établissement : " + etablissement
-            + " | Classe : " + classe
-            + " | Localité : " + localite;
-
-        try {
-            const { error } = await supabase
-                .from("registrations")
-                .insert([{
-                    full_name: nom,
-                    email: email,
-                    phone: telephone,
-                    message: details,
-                    status: "En attente"
-                }]);
-
-            if (error) {
-                throw error;
-            }
-
-            message.style.color = "green";
-            message.textContent =
-                "Votre demande a été envoyée avec succès !";
-
-            formulaire.reset();
-
-        } catch (error) {
-            console.error("Erreur Supabase :", error);
-
-            message.style.color = "red";
-            message.textContent =
-                "Échec de l'envoi. Vérifiez votre connexion ou contactez un responsable.";
-
-        } finally {
-            bouton.disabled = false;
-            bouton.textContent = "Envoyer ma demande";
-        }
-    });
+<script>
+const menu = document.getElementById("menu");
+document.getElementById("btnMenu").addEventListener("click", () => menu.classList.toggle("ouvert"));
+menu.querySelectorAll("a").forEach(lien => lien.addEventListener("click", () => menu.classList.remove("ouvert")));
 </script>
 
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase = createClient(
+  "https://bmcggjrnxipxyseotybe.supabase.co",
+  "sb_publishable_qZhN7vNVzKdUoDE81uOYEw_ds268wEA"
+);
+
+const msgResp = document.getElementById("msgResp");
+function direResp(t, ok) { msgResp.textContent = t; msgResp.style.color = ok ? "green" : "red"; }
+
+async function chargerActivites() {
+  const liste = document.getElementById("liste-activites");
+  const { data, error } = await supabase.from("activities")
+    .select("id, title, description, created_at")
+    .order("created_at", { ascending: false }).limit(20);
+  if (error) { liste.textContent = "Impossible de charger les activités pour le moment."; return; }
+  if (!data.length) { liste.textContent = "Aucune activité publiée pour le moment."; return; }
+  liste.replaceChildren();
+  data.forEach(a => {
+    const carte = document.createElement("article"); carte.className = "carte";
+    const titre = document.createElement("h3"); titre.textContent = a.title || "Activité";
+    const date = document.createElement("p"); date.className = "date";
+    date.textContent = new Date(a.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" });
+    const desc = document.createElement("p"); desc.textContent = a.description || "";
+    carte.append(titre, date, desc); liste.appendChild(carte);
+  });
+}
+
+async function listerPhotos() {
+  const { data, error } = await supabase.storage.from("galerie")
+    .list("", { limit: 50, sortBy: { column: "created_at", order: "desc" } });
+  if (error) return null;
+  return (data || []).filter(f => f.id && !f.name.startsWith("bureau-") && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+}
+
+async function chargerPhotos() {
+  const liste = document.getElementById("liste-photos");
+  const photos = await listerPhotos();
+  if (!photos) { liste.textContent = "Impossible de charger les photos pour le moment."; return; }
+  if (!photos.length) { liste.textContent = "Aucune photo disponible pour le moment."; return; }
+  liste.replaceChildren();
+  photos.forEach(f => {
+    const carte = document.createElement("article"); carte.className = "carte";
+    const img = document.createElement("img");
+    img.alt = "Photo d'une activité de l'AEEMCI"; img.loading = "lazy";
+    img.src = supabase.storage.from("galerie").getPublicUrl(f.name).data.publicUrl;
+    carte.appendChild(img); liste.appendChild(carte);
+  });
+}
+
+const formulaire = document.getElementById("formInscription");
+formulaire.addEventListener("submit", async e => {
+  e.preventDefault();
+  const bouton = document.getElementById("boutonEnvoi");
+  const message = document.getElementById("messageForm");
+  bouton.disabled = true; bouton.textContent = "Envoi en cours..."; message.textContent = "";
+  const details = "Établissement : " + document.getElementById("etablissement").value.trim()
+    + " | Classe : " + document.getElementById("classe").value.trim()
+    + " | Localité : " + document.getElementById("localite").value.trim();
+  const { error } = await supabase.from("registrations").insert([{
+    full_name: document.getElementById("nom").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("telephone").value.trim(),
+    message: details, status: "En attente"
+  }]);
+  message.style.color = error ? "red" : "green";
+  message.textContent = error
+    ? "Échec de l'envoi. Vérifiez votre connexion ou contactez un responsable."
+    : "Votre demande a été envoyée avec succès !";
+  if (!error) formulaire.reset();
+  bouton.disabled = false; bouton.textContent = "Envoyer ma demande";
+});
+
+async function chargerDemandes() {
+  const zone = document.getElementById("listeDemandes");
+  const { data, error } = await supabase.from("registrations").select("*")
+    .order("created_at", { ascending: false });
+  if (error) { zone.textContent = "Impossible de charger les demandes."; return; }
+  if (!data.length) { zone.textContent = "Aucune demande pour le moment."; return; }
+  zone.replaceChildren();
+  data.forEach(d => {
+    const div = document.createElement("div"); div.className = "demande";
+    const texte = document.createElement("p");
+    texte.textContent = (d.full_name||"") + " | " + (d.phone||"") + " | " + (d.email||"")
+      + " | " + (d.message||"") + " | Statut : " + (d.status||"");
+    div.appendChild(texte);
+    if (d.status !== "Confirmée") {
+      const btn = document.createElement("button"); btn.type = "button";
+      btn.textContent = "✅ Confirmer la demande";
+      btn.addEventListener("click", async () => {
+        const { error } = await supabase.from("registrations")
+          .update({ status: "Confirmée" }).eq("id", d.id);
+        if (error) direResp("Échec de la confirmation.", false);
+        else { direResp("Demande confirmée !", true); chargerDemandes(); }
+      });
+      div.appendChild(btn);
+    }
+    const btnSup = document.createElement("button"); btnSup.type = "button";
+    btnSup.className = "rouge"; btnSup.textContent = "🗑 Supprimer la demande";
+    btnSup.addEventListener("click", async () => {
+      if (!confirm("Supprimer cette demande ?")) return;
+      const { error } = await supabase.from("registrations").delete().eq("id", d.id);
+      if (error) direResp("Échec de la suppression.", false);
+      else { direResp("Demande supprimée.", true); chargerDemandes(); }
+    });
+    div.appendChild(btnSup); zone.appendChild(div);
+  });
+}
+
+async function chargerGestion() {
+  const zoneAct = document.getElementById("listeGestionAct");
+  const { data: acts } = await supabase.from("activities").select("*")
+    .order("created_at", { ascending: false });
+  zoneAct.replaceChildren();
+  if (!acts || !acts.length) zoneAct.textContent = "Aucune activité.";
+  (acts || []).forEach(a => {
+    const div = document.createElement("div"); div.className = "demande";
+    const p = document.createElement("p"); p.textContent = a.title || "Activité";
+    div.appendChild(p);
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "rouge"; btn.textContent = "🗑 Supprimer cette activité";
+    btn.addEventListener("click", async () => {
+      if (!confirm("Supprimer cette activité du site ?")) return;
+      const { error } = await supabase.from("activities").delete().eq("id", a.id);
+      if (error) direResp("Échec de la suppression.", false);
+      else { direResp("Activité supprimée.", true); chargerActivites(); chargerGestion(); }
+    });
+    div.appendChild(btn); zoneAct.appendChild(div);
+  });
+
+  const zonePh = document.getElementById("listeGestionPhotos");
+  const photos = await listerPhotos() || [];
+  zonePh.replaceChildren();
+  if (!photos.length) zonePh.textContent = "Aucune photo.";
+  photos.forEach(f => {
+    const div = document.createElement("div"); div.className = "demande";
+    const img = document.createElement("img"); img.loading = "lazy";
+    img.src = supabase.storage.from("galerie").getPublicUrl(f.name).data.publicUrl;
+    div.appendChild(img);
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "rouge"; btn.textContent = "🗑 Supprimer cette photo";
+    btn.addEventListener("click", async () => {
+      if (!confirm("Supprimer cette photo du site ?")) return;
+      const { error } = await supabase.storage.from("galerie").remove([f.name]);
+      if (error) direResp("Échec de la suppression.", false);
+      else { direResp("Photo supprimée.", true); chargerPhotos(); chargerGestion(); }
+    });
+    div.appendChild(btn); zonePh.appendChild(div);
+  });
+}
+
+async function majResp() {
+  const { data: { session } } = await supabase.auth.getSession();
+  document.getElementById("formConnexion").style.display = session ? "none" : "block";
+  document.getElementById("panneauResp").style.display = session ? "block" : "none";
+  if (session) { chargerDemandes(); chargerGestion(); }
+}
+
+document.getElementById("formConnexion").addEventListener("submit", async e => {
+  e.preventDefault();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: document.getElementById("emailResp").value.trim(),
+    password: document.getElementById("mdpResp").value
+  });
+  if (error) direResp("Connexion refusée : vérifie l'e-mail et le mot de passe.", false);
+  else { direResp("Bienvenue, tu es connecté.", true); majResp(); }
+});
+
+document.getElementById("btnAct").addEventListener("click", async () => {
+  const title = document.getElementById("titreAct").value.trim();
+  const description = document.getElementById("descAct").value.trim();
+  if (!title) { direResp("Écris d'abord le titre de l'activité.", false); return; }
+  const { error } = await supabase.from("activities").insert([{ title, description }]);
+  if (error) direResp("Échec de la publication.", false);
+  else {
+    direResp("Activité publiée !", true);
+    document.getElementById("titreAct").value = "";
+    document.getElementById("descAct").value = "";
+    chargerActivites(); chargerGestion();
+  }
+});
+
+function compresserPhoto(fichier) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      const ratio = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * ratio);
+      canvas.height = Math.round(img.height * ratio);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(b => resolve(b || fichier), "image/jpeg", 0.8);
+    };
+    img.onerror = () => resolve(fichier);
+    img.src = URL.createObjectURL(fichier);
+  });
+}
+
+document.getElementById("btnPhoto").addEventListener("click", async () => {
+  const f = document.getElementById("photoResp").files[0];
+  if (!f) { direResp("Choisis d'abord une photo.", false); return; }
+  direResp("Envoi de la photo en cours...", true);
+  const legere = await compresserPhoto(f);
+  const nom = Date.now() + ".jpg";
+  const { error } = await supabase.storage.from("galerie")
+    .upload(nom, legere, { contentType: "image/jpeg" });
+  if (error) direResp("Échec de l'envoi de la photo.", false);
+  else { direResp("Photo envoyée !", true); chargerPhotos(); chargerGestion(); }
+});
+
+document.getElementById("btnDeco").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  direResp("Tu es déconnecté.", true); majResp();
+});
+
+async function chargerBureau() {
+  const { data } = await supabase.storage.from("galerie")
+    .list("", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
+  if (!data) return;
+  ["president","vice","vice2","vicefemme","secretaire","secretaireadj1","secretaireadj2","dmo","dmoadj1","dmoadj2","culturel","cultureladj1","cultureladj2","social","socialadj","tresoriere","tresoriereadj"].forEach(role => {
+    const motif = new RegExp("^bureau-" + role + "-[0-9]+\\.jpg$");
+    const fichiers = data.filter(x => motif.test(x.name));
+    if (!fichiers.length) return;
+    const img = document.getElementById("photo-" + role);
+    let i = 0;
+    const essayer = () => {
+      if (i >= fichiers.length) return;
+      img.onload = () => {
+        img.style.display = "block";
+        document.getElementById("rond-" + role).style.display = "none";
+      };
+      img.onerror = () => { i++; essayer(); };
+      img.src = supabase.storage.from("galerie").getPublicUrl(fichiers[i].name).data.publicUrl;
+    };
+    essayer();
+  });
+}
+
+let imgSource = null, baseEchelle = 1, zoom = 1, decalX = 0, decalY = 0;
+const imgApercu = document.getElementById("imgRecadrage");
+function majApercu() {
+  if (!imgSource) return;
+  const e = baseEchelle * zoom;
+  const l = imgSource.naturalWidth * e, h = imgSource.naturalHeight * e;
+  imgApercu.style.width = l + "px"; imgApercu.style.height = h + "px";
+  imgApercu.style.left = (120 - l / 2 + decalX) + "px";
+  imgApercu.style.top = (120 - h / 2 + decalY) + "px";
+}
+document.getElementById("photoBureau").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  imgSource = new Image();
+  imgSource.onload = () => {
+    baseEchelle = Math.max(240 / imgSource.naturalWidth, 240 / imgSource.naturalHeight);
+    zoom = 1; decalX = 0; decalY = 0;
+    document.getElementById("zoomBureau").value = 1;
+    imgApercu.src = url;
+    document.getElementById("zoneRecadrage").style.display = "block";
+    majApercu();
+  };
+  imgSource.onerror = () => direResp("Cette photo ne peut pas être lue, essaie une autre photo.", false);
+  imgSource.src = url;
+});
+document.getElementById("zoomBureau").addEventListener("input", e => {
+  zoom = parseFloat(e.target.value); majApercu();
+});
+let glisse = null;
+const rond = document.getElementById("rondRecadrage");
+rond.addEventListener("pointerdown", e => { glisse = { x: e.clientX, y: e.clientY }; rond.setPointerCapture(e.pointerId); });
+rond.addEventListener("pointermove", e => {
+  if (!glisse) return;
+  decalX += e.clientX - glisse.x; decalY += e.clientY - glisse.y;
+  glisse = { x: e.clientX, y: e.clientY }; majApercu();
+});
+rond.addEventListener("pointerup", () => glisse = null);
+rond.addEventListener("pointercancel", () => glisse = null);
+
+document.getElementById("btnBureau").addEventListener("click", async () => {
+  const role = document.getElementById("posteBureau").value;
+  if (!imgSource) { direResp("Choisis d'abord la photo du membre.", false); return; }
+  direResp("Envoi de la photo en cours...", true);
+  const e = baseEchelle * zoom;
+  const cote = 240 / e;
+  const sx = (imgSource.naturalWidth * e / 2 - 120 - decalX) / e;
+  const sy = (imgSource.naturalHeight * e / 2 - 120 - decalY) / e;
+  const canvas = document.createElement("canvas");
+  canvas.width = 600; canvas.height = 600;
+  canvas.getContext("2d").drawImage(imgSource, sx, sy, cote, cote, 0, 0, 600, 600);
+  const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.85));
+  const nom = "bureau-" + role + "-" + Date.now() + ".jpg";
+  const { error } = await supabase.storage.from("galerie")
+    .upload(nom, blob, { contentType: "image/jpeg" });
+  if (error) direResp("Échec de l'envoi de la photo.", false);
+  else { direResp("Photo du membre envoyée !", true); chargerBureau(); }
+});
+
+chargerActivites();
+chargerPhotos();
+chargerBureau();
+majResp();
+</script>
 </body>
 </html>
