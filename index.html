@@ -372,6 +372,7 @@ formulaire.addEventListener("submit", async e => {
 async function chargerDemandes() {
   const zone = document.getElementById("listeDemandes");
   const { data, error } = await supabase.from("registrations").select("*")
+    .neq("status", "Confirmée")
     .order("created_at", { ascending: false });
   if (error) { zone.textContent = "Impossible de charger les demandes."; return; }
   if (!data.length) { zone.textContent = "Aucune demande pour le moment."; return; }
