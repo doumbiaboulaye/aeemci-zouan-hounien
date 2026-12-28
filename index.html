@@ -47,6 +47,7 @@ nav a:hover { color:#e8cd80; }
 .carte .date { color:#999; font-size:13px; margin-bottom:8px; }
 .galerie .carte { padding:10px; border-top:none; }
 .galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; }
+.galerie .legende { padding:10px 6px 4px; text-align:center; }
 .bloc-titre { color:#063d29; font-size:22px; margin:38px 0 4px; }
 .membre { text-align:center; }
 .membre .rond { width:90px; height:90px; border-radius:50%; background:#087443; color:white; font-size:32px; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
@@ -67,6 +68,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 #zoneRecadrage { display:none; text-align:center; margin-top:14px; }
 #rondRecadrage { width:240px; height:240px; border-radius:50%; overflow:hidden; margin:0 auto; border:3px solid #e3bd62; position:relative; touch-action:none; background:#eee; }
 #imgRecadrage { position:absolute; max-width:none; cursor:grab; }
+.verrouille { display:none !important; }
 @media (min-width:800px) {
   #btnMenu { display:none; }
   nav { display:flex; position:static; flex-direction:row; gap:22px; padding:0; background:none; }
@@ -211,6 +213,16 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <button type="submit" id="boutonEnvoi">Envoyer ma demande</button>
     <p id="messageForm" class="message" role="status"></p>
   </form>
+  <form id="formVerification" class="boite">
+    <h3>Déjà inscrit ?</h3>
+    <p>Si un responsable a confirmé ton inscription, tape ton e-mail et ton numéro pour voir les actualités.</p>
+    <label for="emailVerif">Adresse e-mail</label>
+    <input type="email" id="emailVerif" required placeholder="L'e-mail de ton inscription">
+    <label for="telVerif">Numéro de téléphone</label>
+    <input type="tel" id="telVerif" required placeholder="Le numéro de ton inscription">
+    <button type="submit" id="boutonVerif">Vérifier mon inscription</button>
+    <p id="messageVerif" class="message" role="status"></p>
+  </form>
 </section>
 
 <section id="responsable" class="section fond-vert">
@@ -232,6 +244,8 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <button id="btnAct" type="button">Publier l'activité</button>
     <h3 style="margin-top:26px">Ajouter une photo</h3>
     <input type="file" id="photoResp" accept="image/*">
+    <label for="legendePhoto">Texte sous la photo</label>
+    <textarea id="legendePhoto" rows="2" placeholder="Exemple : Formation du samedi à Zouan-Hounien"></textarea>
     <button id="btnPhoto" type="button">Envoyer la photo</button>
     <h3 style="margin-top:26px">Photo d'un membre du bureau</h3>
     <label for="posteBureau">Membre</label>
@@ -290,6 +304,29 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 </footer>
 
 <script>
+function majVerrou() {
+  const inscrit = localStorage.getItem("aeemci_inscrit") === "oui";
+  document.getElementById("activites").classList.toggle("verrouille", !inscrit);
+  document.getElementById("galerie").classList.toggle("verrouille", !inscrit);
+  return inscrit;
+}
+window.debloquerActualites = function() {
+  localStorage.setItem("aeemci_inscrit", "oui");
+  majVerrou();
+};
+majVerrou();
+document.querySelectorAll('a[href="#activites"], a[href="#galerie"]').forEach(lien => {
+  lien.addEventListener("click", e => {
+    if (!majVerrou()) {
+      e.preventDefault();
+      alert("Les actualités sont réservées aux membres confirmés. Inscris-toi, attends la confirmation d'un responsable, puis vérifie ton inscription en bas du formulaire.");
+      document.getElementById("inscription").scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+
+<script>
 const menu = document.getElementById("menu");
 document.getElementById("btnMenu").addEventListener("click", () => menu.classList.toggle("ouvert"));
 menu.querySelectorAll("a").forEach(lien => lien.addEventListener("click", () => menu.classList.remove("ouvert")));
@@ -336,13 +373,23 @@ async function chargerPhotos() {
   const photos = await listerPhotos();
   if (!photos) { liste.textContent = "Impossible de charger les photos pour le moment."; return; }
   if (!photos.length) { liste.textContent = "Aucune photo disponible pour le moment."; return; }
+  const { data: legendes } = await supabase.from("photo_captions").select("*");
+  const textes = {};
+  (legendes || []).forEach(l => textes[l.name] = l.caption);
   liste.replaceChildren();
   photos.forEach(f => {
     const carte = document.createElement("article"); carte.className = "carte";
     const img = document.createElement("img");
     img.alt = "Photo d'une activité de l'AEEMCI"; img.loading = "lazy";
     img.src = supabase.storage.from("galerie").getPublicUrl(f.name).data.publicUrl;
-    carte.appendChild(img); liste.appendChild(carte);
+    carte.appendChild(img);
+    if (textes[f.name]) {
+      const leg = document.createElement("p");
+      leg.className = "legende";
+      leg.textContent = textes[f.name];
+      carte.appendChild(leg);
+    }
+    liste.appendChild(carte);
   });
 }
 
@@ -364,9 +411,33 @@ formulaire.addEventListener("submit", async e => {
   message.style.color = error ? "red" : "green";
   message.textContent = error
     ? "Échec de l'envoi. Vérifiez votre connexion ou contactez un responsable."
-    : "Votre demande a été envoyée avec succès !";
+    : "Demande envoyée ! Attends la confirmation d'un responsable, puis vérifie ton inscription ci-dessous pour voir les actualités.";
   if (!error) formulaire.reset();
   bouton.disabled = false; bouton.textContent = "Envoyer ma demande";
+});
+
+document.getElementById("formVerification").addEventListener("submit", async e => {
+  e.preventDefault();
+  const bouton = document.getElementById("boutonVerif");
+  const message = document.getElementById("messageVerif");
+  bouton.disabled = true; bouton.textContent = "Vérification..."; message.textContent = "";
+  const { data, error } = await supabase.rpc("verifier_inscription", {
+    p_email: document.getElementById("emailVerif").value.trim(),
+    p_telephone: document.getElementById("telVerif").value.trim()
+  });
+  if (error) {
+    message.style.color = "red";
+    message.textContent = "Vérification impossible pour le moment, réessaie.";
+  } else if (data === true) {
+    message.style.color = "green";
+    message.textContent = "Inscription confirmée ! Bienvenue.";
+    window.debloquerActualites();
+    document.getElementById("activites").scrollIntoView({ behavior: "smooth" });
+  } else {
+    message.style.color = "red";
+    message.textContent = "Pas encore confirmé, ou e-mail et numéro différents de ton inscription. Vérifie et réessaie plus tard.";
+  }
+  bouton.disabled = false; bouton.textContent = "Vérifier mon inscription";
 });
 
 async function chargerDemandes() {
@@ -416,6 +487,17 @@ async function chargerGestion() {
     const div = document.createElement("div"); div.className = "demande";
     const p = document.createElement("p"); p.textContent = a.title || "Activité";
     div.appendChild(p);
+    const btnMod = document.createElement("button"); btnMod.type = "button";
+    btnMod.textContent = "✏️ Modifier le texte";
+    btnMod.addEventListener("click", async () => {
+      const nouveauTexte = prompt("Texte de l'activité :", a.description || "");
+      if (nouveauTexte === null) return;
+      const { error } = await supabase.from("activities")
+        .update({ description: nouveauTexte }).eq("id", a.id);
+      if (error) direResp("Échec de la modification.", false);
+      else { direResp("Texte modifié !", true); chargerActivites(); chargerGestion(); }
+    });
+    div.appendChild(btnMod);
     const btn = document.createElement("button"); btn.type = "button";
     btn.className = "rouge"; btn.textContent = "🗑 Supprimer cette activité";
     btn.addEventListener("click", async () => {
@@ -436,13 +518,27 @@ async function chargerGestion() {
     const img = document.createElement("img"); img.loading = "lazy";
     img.src = supabase.storage.from("galerie").getPublicUrl(f.name).data.publicUrl;
     div.appendChild(img);
+    const btnLeg = document.createElement("button"); btnLeg.type = "button";
+    btnLeg.textContent = "✏️ Texte sous la photo";
+    btnLeg.addEventListener("click", async () => {
+      const { data } = await supabase.from("photo_captions").select("caption").eq("name", f.name).maybeSingle();
+      const texte = prompt("Texte sous cette photo :", data ? data.caption : "");
+      if (texte === null) return;
+      const { error } = await supabase.from("photo_captions").upsert({ name: f.name, caption: texte });
+      if (error) direResp("Échec de l'enregistrement du texte.", false);
+      else { direResp("Texte enregistré !", true); chargerPhotos(); }
+    });
+    div.appendChild(btnLeg);
     const btn = document.createElement("button"); btn.type = "button";
     btn.className = "rouge"; btn.textContent = "🗑 Supprimer cette photo";
     btn.addEventListener("click", async () => {
       if (!confirm("Supprimer cette photo du site ?")) return;
       const { error } = await supabase.storage.from("galerie").remove([f.name]);
       if (error) direResp("Échec de la suppression.", false);
-      else { direResp("Photo supprimée.", true); chargerPhotos(); chargerGestion(); }
+      else {
+        await supabase.from("photo_captions").delete().eq("name", f.name);
+        direResp("Photo supprimée.", true); chargerPhotos(); chargerGestion();
+      }
     });
     div.appendChild(btn); zonePh.appendChild(div);
   });
@@ -505,7 +601,12 @@ document.getElementById("btnPhoto").addEventListener("click", async () => {
   const { error } = await supabase.storage.from("galerie")
     .upload(nom, legere, { contentType: "image/jpeg" });
   if (error) direResp("Échec de l'envoi de la photo.", false);
-  else { direResp("Photo envoyée !", true); chargerPhotos(); chargerGestion(); }
+  else {
+    const legende = document.getElementById("legendePhoto").value.trim();
+    if (legende) await supabase.from("photo_captions").upsert({ name: nom, caption: legende });
+    document.getElementById("legendePhoto").value = "";
+    direResp("Photo envoyée !", true); chargerPhotos(); chargerGestion();
+  }
 });
 
 document.getElementById("btnDeco").addEventListener("click", async () => {
