@@ -80,9 +80,9 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 #editeurTexte { flex:1; min-height:0; width:100%; font-size:16px; line-height:1.6; padding:12px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; resize:none; }
 #editeurBoite button { width:100%; margin-top:10px; padding:12px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
 #editeurAnnuler { background:#777 !important; }
-#visionneuse { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:9998; display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
-#visionneuse img { max-width:100%; max-height:82vh; object-fit:contain; border-radius:10px; }
-#visionneuse p { color:white; text-align:center; margin-top:12px; max-width:600px; white-space:pre-line; }
+#visionneuse { position:fixed; inset:0; background:rgba(0,0,0,.95); z-index:9998; display:none; flex-direction:column; align-items:center; padding:50px 16px 30px; overflow-y:auto; }
+#visionneuse img { max-width:100%; max-height:68vh; object-fit:contain; border-radius:10px; flex-shrink:0; }
+#visionneuse p { color:white; text-align:left; margin-top:14px; max-width:600px; width:100%; white-space:pre-line; line-height:1.7; font-size:15px; }
 #fermerVisionneuse { position:absolute; top:14px; right:18px; background:none; border:none; color:white; font-size:34px; cursor:pointer; }
 @media (min-width:800px) {
   #btnMenu { display:none; }
