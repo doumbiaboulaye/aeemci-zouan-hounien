@@ -47,7 +47,10 @@ nav a:hover { color:#e8cd80; }
 .carte .date { color:#999; font-size:13px; margin-bottom:8px; }
 .galerie .carte { padding:10px; border-top:none; }
 .galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; }
-.galerie .legende { padding:10px 6px 4px; text-align:center; }
+.texte-propre { text-align:left; white-space:pre-line; line-height:1.7; font-size:16px; overflow-wrap:break-word; }
+.legende { padding:12px 10px 6px; }
+.texte-propre strong, .legende strong { color:#087443; }
+.hashtag { color:#087443; font-weight:700; }
 .bloc-titre { color:#063d29; font-size:22px; margin:38px 0 4px; }
 .membre { text-align:center; }
 .membre .rond { width:90px; height:90px; border-radius:50%; background:#087443; color:white; font-size:32px; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
@@ -55,7 +58,9 @@ nav a:hover { color:#e8cd80; }
 .membre img.photo-membre { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #e3bd62; margin:0 auto 14px; display:none; }
 .boite { max-width:560px; margin:10px auto; padding:24px; background:white; border-radius:16px; text-align:left; box-shadow:0 4px 16px rgba(0,0,0,.07); }
 .boite label { display:block; margin-top:14px; font-weight:bold; }
-.boite input, .boite textarea { width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+.boite input, .boite textarea { width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:16px; font-family:Arial,sans-serif; }
+.boite textarea { min-height:110px; line-height:1.6; resize:vertical; }
+#legendePhoto { min-height:90px; }
 .boite button { width:100%; margin-top:16px; padding:13px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
 .boite button:disabled { opacity:.6; }
 .boite .rouge { background:#b3261e; }
@@ -68,7 +73,13 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 #zoneRecadrage { display:none; text-align:center; margin-top:14px; }
 #rondRecadrage { width:240px; height:240px; border-radius:50%; overflow:hidden; margin:0 auto; border:3px solid #e3bd62; position:relative; touch-action:none; background:#eee; }
 #imgRecadrage { position:absolute; max-width:none; cursor:grab; }
-.verrouille { display:none !important; }
+#editeurFond { position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:9999; display:none; padding:14px; }
+#editeurBoite { background:white; color:#26352b; border-radius:16px; padding:16px; height:65vh; max-width:560px; margin:8vh auto 0; display:flex; flex-direction:column; }
+#editeurBoite h3 { color:#087443; margin-bottom:10px; }
+#editeurTitre { width:100%; font-size:17px; padding:11px; margin-bottom:10px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; }
+#editeurTexte { flex:1; min-height:0; width:100%; font-size:16px; line-height:1.6; padding:12px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; resize:none; }
+#editeurBoite button { width:100%; margin-top:10px; padding:12px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
+#editeurAnnuler { background:#777 !important; }
 @media (min-width:800px) {
   #btnMenu { display:none; }
   nav { display:flex; position:static; flex-direction:row; gap:22px; padding:0; background:none; }
@@ -155,7 +166,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-president">A</div><img class="photo-membre" id="photo-president" alt="Photo du Président"><h3>Doumbia Aboulaye</h3><p class="poste">Président du Sous-Comité</p></article>
     <article class="carte membre"><div class="rond" id="rond-vice">C</div><img class="photo-membre" id="photo-vice" alt="Photo du Vice-Président"><h3>Cissé Hamed</h3><p class="poste">Vice-Président</p></article>
-    <article class="carte membre"><div class="rond" id="rond-vice2">K</div><img class="photo-membre" id="photo-vice2" alt="Photo du 2e Vice-Président"><h3>Kone Moussa</h3><p class="poste">2e Vice-Président</p></article>
+    <article class="carte membre"><div class="rond" id="rond-vice2">?</div><img class="photo-membre" id="photo-vice2" alt="Photo du 2e Vice-Président"><h3>À compléter</h3><p class="poste">2e Vice-Président</p></article>
     <article class="carte membre"><div class="rond" id="rond-vicefemme">?</div><img class="photo-membre" id="photo-vicefemme" alt="Photo de la Vice-Présidente"><h3>À compléter</h3><p class="poste">Vice-Présidente</p></article>
   </div>
 
@@ -163,19 +174,19 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-secretaire">F</div><img class="photo-membre" id="photo-secretaire" alt="Photo du Secrétaire général"><h3>Fofona Oumar</h3><p class="poste">Secrétaire général</p></article>
     <article class="carte membre"><div class="rond" id="rond-secretaireadj1">S</div><img class="photo-membre" id="photo-secretaireadj1" alt="Photo du Secrétaire général adjoint"><h3>Sanogo Yayouss</h3><p class="poste">Secrétaire général adjoint</p></article>
-    <article class="carte membre"><div class="rond" id="rond-secretaireadj2">N</div><img class="photo-membre" id="photo-secretaireadj2" alt="Photo du Secrétaire général adjoint"><h3>Noukouho AKi</h3><p class="poste">Secrétaire général adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-secretaireadj2">N</div><img class="photo-membre" id="photo-secretaireadj2" alt="Photo du Secrétaire général adjoint"><h3>Noukouho</h3><p class="poste">Secrétaire général adjoint</p></article>
   </div>
 
   <h3 class="bloc-titre">DMO</h3>
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-dmo">D</div><img class="photo-membre" id="photo-dmo" alt="Photo de la DMO"><h3>Doucouré Mariam</h3><p class="poste">DMO</p></article>
     <article class="carte membre"><div class="rond" id="rond-dmoadj1">K</div><img class="photo-membre" id="photo-dmoadj1" alt="Photo du DMO adjoint"><h3>Koné Zié Karim</h3><p class="poste">DMO adjoint</p></article>
-    <article class="carte membre"><div class="rond" id="rond-dmoadj2">S</div><img class="photo-membre" id="photo-dmoadj2" alt="Photo du DMO adjoint"><h3>Soumahoro Mariam</h3><p class="poste">DMO adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-dmoadj2">?</div><img class="photo-membre" id="photo-dmoadj2" alt="Photo du DMO adjoint"><h3>À compléter</h3><p class="poste">DMO adjoint</p></article>
   </div>
 
   <h3 class="bloc-titre">Délégués culturels</h3>
   <div class="cartes">
-    <article class="carte membre"><div class="rond" id="rond-culturel">B</div><img class="photo-membre" id="photo-culturel" alt="Photo du Délégué culturel"><h3>Bamba Ousmane</h3><p class="poste">Délégué culturel</p></article>
+    <article class="carte membre"><div class="rond" id="rond-culturel">S</div><img class="photo-membre" id="photo-culturel" alt="Photo du Délégué culturel"><h3>Soumahoro</h3><p class="poste">Délégué culturel</p></article>
     <article class="carte membre"><div class="rond" id="rond-cultureladj1">F</div><img class="photo-membre" id="photo-cultureladj1" alt="Photo du Délégué culturel adjoint"><h3>Fané Souleymane</h3><p class="poste">Délégué culturel adjoint</p></article>
     <article class="carte membre"><div class="rond" id="rond-cultureladj2">?</div><img class="photo-membre" id="photo-cultureladj2" alt="Photo du Délégué culturel adjoint"><h3>À compléter</h3><p class="poste">Délégué culturel adjoint</p></article>
   </div>
@@ -189,7 +200,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <h3 class="bloc-titre">Trésorerie</h3>
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-tresoriere">D</div><img class="photo-membre" id="photo-tresoriere" alt="Photo de la Trésorière générale"><h3>Diallo Mariam</h3><p class="poste">Trésorière générale</p></article>
-    <article class="carte membre"><div class="rond" id="rond-tresoriereadj">T</div><img class="photo-membre" id="photo-tresoriereadj" alt="Photo de la Trésorière générale adjointe"><h3> Diakite </h3><p class="poste">Trésorière générale adjointe</p></article>
+    <article class="carte membre"><div class="rond" id="rond-tresoriereadj">T</div><img class="photo-membre" id="photo-tresoriereadj" alt="Photo de la Trésorière générale adjointe"><h3>Tante Fatoumata</h3><p class="poste">Trésorière générale adjointe</p></article>
   </div>
 </section>
 
@@ -213,16 +224,6 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <button type="submit" id="boutonEnvoi">Envoyer ma demande</button>
     <p id="messageForm" class="message" role="status"></p>
   </form>
-  <form id="formVerification" class="boite">
-    <h3>Déjà inscrit ?</h3>
-    <p>Si un responsable a confirmé ton inscription, tape ton e-mail et ton numéro pour voir les actualités.</p>
-    <label for="emailVerif">Adresse e-mail</label>
-    <input type="email" id="emailVerif" required placeholder="L'e-mail de ton inscription">
-    <label for="telVerif">Numéro de téléphone</label>
-    <input type="tel" id="telVerif" required placeholder="Le numéro de ton inscription">
-    <button type="submit" id="boutonVerif">Vérifier mon inscription</button>
-    <p id="messageVerif" class="message" role="status"></p>
-  </form>
 </section>
 
 <section id="responsable" class="section fond-vert">
@@ -240,12 +241,12 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <label for="titreAct">Titre</label>
     <input type="text" id="titreAct">
     <label for="descAct">Description</label>
-    <textarea id="descAct" rows="3"></textarea>
+    <textarea id="descAct" placeholder="Écris la description ici. Mets *un mot* entre étoiles pour le mettre en gras."></textarea>
     <button id="btnAct" type="button">Publier l'activité</button>
     <h3 style="margin-top:26px">Ajouter une photo</h3>
     <input type="file" id="photoResp" accept="image/*">
     <label for="legendePhoto">Texte sous la photo</label>
-    <textarea id="legendePhoto" rows="2" placeholder="Exemple : Formation du samedi à Zouan-Hounien"></textarea>
+    <textarea id="legendePhoto" placeholder="Exemple : Formation du samedi à Zouan-Hounien"></textarea>
     <button id="btnPhoto" type="button">Envoyer la photo</button>
     <h3 style="margin-top:26px">Photo d'un membre du bureau</h3>
     <label for="posteBureau">Membre</label>
@@ -291,7 +292,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <h2>Nous contacter</h2>
   <div class="trait"></div>
   <p>Une question, une demande d'information ? Écrivez-nous sur WhatsApp.</p>
-  <a class="bouton-whatsapp" href="https://wa.me/2250507025651" target="_blank" rel="noopener">💬 Discuter sur WhatsApp</a>
+  <a class="bouton-whatsapp" href="https://wa.me/2250574050872" target="_blank" rel="noopener">💬 Discuter sur WhatsApp</a>
   <p>AEEMCI, Sous-Comité de Zouan-Hounien</p>
 </section>
 </main>
@@ -303,28 +304,15 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <p style="color:#d4af37; font-weight:bold; margin-top:8px;">AEEMCI, pour une identité islamique !</p>
 </footer>
 
-<script>
-function majVerrou() {
-  const inscrit = localStorage.getItem("aeemci_inscrit") === "oui";
-  document.getElementById("activites").classList.toggle("verrouille", !inscrit);
-  document.getElementById("galerie").classList.toggle("verrouille", !inscrit);
-  return inscrit;
-}
-window.debloquerActualites = function() {
-  localStorage.setItem("aeemci_inscrit", "oui");
-  majVerrou();
-};
-majVerrou();
-document.querySelectorAll('a[href="#activites"], a[href="#galerie"]').forEach(lien => {
-  lien.addEventListener("click", e => {
-    if (!majVerrou()) {
-      e.preventDefault();
-      alert("Les actualités sont réservées aux membres confirmés. Inscris-toi, attends la confirmation d'un responsable, puis vérifie ton inscription en bas du formulaire.");
-      document.getElementById("inscription").scrollIntoView({ behavior: "smooth" });
-    }
-  });
-});
-</script>
+<div id="editeurFond">
+  <div id="editeurBoite">
+    <h3 id="editeurLabel">Modifier</h3>
+    <input id="editeurTitre" placeholder="Titre">
+    <textarea id="editeurTexte" placeholder="Écris ton texte ici..."></textarea>
+    <button type="button" id="editeurSauver">✅ Enregistrer</button>
+    <button type="button" id="editeurAnnuler">Annuler</button>
+  </div>
+</div>
 
 <script>
 const menu = document.getElementById("menu");
@@ -343,6 +331,37 @@ const supabase = createClient(
 const msgResp = document.getElementById("msgResp");
 function direResp(t, ok) { msgResp.textContent = t; msgResp.style.color = ok ? "green" : "red"; }
 
+function formaterTexte(t) {
+  let s = (t || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s = s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s = s.replace(/\*([^*]+?)\*/g,"<strong>$1</strong>");
+  s = s.replace(/#([\wÀ-ÿ-]+)/g,'<span class="hashtag">#$1</span>');
+  return s;
+}
+
+let editeurResolve = null;
+function ouvrirEditeur(label, titre, texte, avecTitre) {
+  document.getElementById("editeurLabel").textContent = label;
+  const champTitre = document.getElementById("editeurTitre");
+  champTitre.value = titre || "";
+  champTitre.style.display = avecTitre ? "block" : "none";
+  document.getElementById("editeurTexte").value = texte || "";
+  document.getElementById("editeurFond").style.display = "block";
+  return new Promise(r => editeurResolve = r);
+}
+function fermerEditeur(resultat) {
+  document.getElementById("editeurFond").style.display = "none";
+  if (editeurResolve) editeurResolve(resultat);
+  editeurResolve = null;
+}
+document.getElementById("editeurSauver").addEventListener("click", () => {
+  fermerEditeur({
+    titre: document.getElementById("editeurTitre").value.trim(),
+    texte: document.getElementById("editeurTexte").value.trim()
+  });
+});
+document.getElementById("editeurAnnuler").addEventListener("click", () => fermerEditeur(null));
+
 async function chargerActivites() {
   const liste = document.getElementById("liste-activites");
   const { data, error } = await supabase.from("activities")
@@ -356,7 +375,8 @@ async function chargerActivites() {
     const titre = document.createElement("h3"); titre.textContent = a.title || "Activité";
     const date = document.createElement("p"); date.className = "date";
     date.textContent = new Date(a.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" });
-    const desc = document.createElement("p"); desc.textContent = a.description || "";
+    const desc = document.createElement("p"); desc.className = "texte-propre";
+    desc.innerHTML = formaterTexte(a.description || "");
     carte.append(titre, date, desc); liste.appendChild(carte);
   });
 }
@@ -385,8 +405,8 @@ async function chargerPhotos() {
     carte.appendChild(img);
     if (textes[f.name]) {
       const leg = document.createElement("p");
-      leg.className = "legende";
-      leg.textContent = textes[f.name];
+      leg.className = "texte-propre legende";
+      leg.innerHTML = formaterTexte(textes[f.name]);
       carte.appendChild(leg);
     }
     liste.appendChild(carte);
@@ -411,39 +431,14 @@ formulaire.addEventListener("submit", async e => {
   message.style.color = error ? "red" : "green";
   message.textContent = error
     ? "Échec de l'envoi. Vérifiez votre connexion ou contactez un responsable."
-    : "Demande envoyée ! Attends la confirmation d'un responsable, puis vérifie ton inscription ci-dessous pour voir les actualités.";
+    : "Votre demande a été envoyée avec succès !";
   if (!error) formulaire.reset();
   bouton.disabled = false; bouton.textContent = "Envoyer ma demande";
-});
-
-document.getElementById("formVerification").addEventListener("submit", async e => {
-  e.preventDefault();
-  const bouton = document.getElementById("boutonVerif");
-  const message = document.getElementById("messageVerif");
-  bouton.disabled = true; bouton.textContent = "Vérification..."; message.textContent = "";
-  const { data, error } = await supabase.rpc("verifier_inscription", {
-    p_email: document.getElementById("emailVerif").value.trim(),
-    p_telephone: document.getElementById("telVerif").value.trim()
-  });
-  if (error) {
-    message.style.color = "red";
-    message.textContent = "Vérification impossible pour le moment, réessaie.";
-  } else if (data === true) {
-    message.style.color = "green";
-    message.textContent = "Inscription confirmée ! Bienvenue.";
-    window.debloquerActualites();
-    document.getElementById("activites").scrollIntoView({ behavior: "smooth" });
-  } else {
-    message.style.color = "red";
-    message.textContent = "Pas encore confirmé, ou e-mail et numéro différents de ton inscription. Vérifie et réessaie plus tard.";
-  }
-  bouton.disabled = false; bouton.textContent = "Vérifier mon inscription";
 });
 
 async function chargerDemandes() {
   const zone = document.getElementById("listeDemandes");
   const { data, error } = await supabase.from("registrations").select("*")
-    .neq("status", "Confirmée")
     .order("created_at", { ascending: false });
   if (error) { zone.textContent = "Impossible de charger les demandes."; return; }
   if (!data.length) { zone.textContent = "Aucune demande pour le moment."; return; }
@@ -488,14 +483,14 @@ async function chargerGestion() {
     const p = document.createElement("p"); p.textContent = a.title || "Activité";
     div.appendChild(p);
     const btnMod = document.createElement("button"); btnMod.type = "button";
-    btnMod.textContent = "✏️ Modifier le texte";
+    btnMod.textContent = "✏️ Modifier cette activité";
     btnMod.addEventListener("click", async () => {
-      const nouveauTexte = prompt("Texte de l'activité :", a.description || "");
-      if (nouveauTexte === null) return;
+      const res = await ouvrirEditeur("Modifier l'activité", a.title || "", a.description || "", true);
+      if (!res) return;
       const { error } = await supabase.from("activities")
-        .update({ description: nouveauTexte }).eq("id", a.id);
+        .update({ title: res.titre, description: res.texte }).eq("id", a.id);
       if (error) direResp("Échec de la modification.", false);
-      else { direResp("Texte modifié !", true); chargerActivites(); chargerGestion(); }
+      else { direResp("Activité modifiée !", true); chargerActivites(); chargerGestion(); }
     });
     div.appendChild(btnMod);
     const btn = document.createElement("button"); btn.type = "button";
@@ -522,9 +517,9 @@ async function chargerGestion() {
     btnLeg.textContent = "✏️ Texte sous la photo";
     btnLeg.addEventListener("click", async () => {
       const { data } = await supabase.from("photo_captions").select("caption").eq("name", f.name).maybeSingle();
-      const texte = prompt("Texte sous cette photo :", data ? data.caption : "");
-      if (texte === null) return;
-      const { error } = await supabase.from("photo_captions").upsert({ name: f.name, caption: texte });
+      const res = await ouvrirEditeur("Texte sous la photo", "", data ? data.caption : "", false);
+      if (!res) return;
+      const { error } = await supabase.from("photo_captions").upsert({ name: f.name, caption: res.texte });
       if (error) direResp("Échec de l'enregistrement du texte.", false);
       else { direResp("Texte enregistré !", true); chargerPhotos(); }
     });
