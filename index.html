@@ -46,7 +46,7 @@ nav a:hover { color:#e8cd80; }
 .carte h3 { color:#087443; margin-bottom:10px; }
 .carte .date { color:#999; font-size:13px; margin-bottom:8px; }
 .galerie .carte { padding:10px; border-top:none; }
-.galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; }
+.galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; cursor:zoom-in; }
 .texte-propre { text-align:left; white-space:pre-line; line-height:1.7; font-size:16px; overflow-wrap:break-word; }
 .legende { padding:12px 10px 6px; }
 .texte-propre strong, .legende strong { color:#087443; }
@@ -80,6 +80,10 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 #editeurTexte { flex:1; min-height:0; width:100%; font-size:16px; line-height:1.6; padding:12px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; resize:none; }
 #editeurBoite button { width:100%; margin-top:10px; padding:12px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
 #editeurAnnuler { background:#777 !important; }
+#visionneuse { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:9998; display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
+#visionneuse img { max-width:100%; max-height:82vh; object-fit:contain; border-radius:10px; }
+#visionneuse p { color:white; text-align:center; margin-top:12px; max-width:600px; white-space:pre-line; }
+#fermerVisionneuse { position:absolute; top:14px; right:18px; background:none; border:none; color:white; font-size:34px; cursor:pointer; }
 @media (min-width:800px) {
   #btnMenu { display:none; }
   nav { display:flex; position:static; flex-direction:row; gap:22px; padding:0; background:none; }
@@ -154,7 +158,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 <section id="galerie" class="section">
   <h2>Notre galerie photos</h2>
   <div class="trait"></div>
-  <p>Découvrez les moments forts de notre sous-comité.</p>
+  <p>Découvrez les moments forts de notre sous-comité. Cliquez sur une photo pour la voir en entier.</p>
   <div class="cartes galerie" id="liste-photos"><p>Chargement des photos...</p></div>
 </section>
 
@@ -304,6 +308,12 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <p style="color:#d4af37; font-weight:bold; margin-top:8px;">AEEMCI, pour une identité islamique !</p>
 </footer>
 
+<div id="visionneuse">
+  <button id="fermerVisionneuse" aria-label="Fermer">✕</button>
+  <img id="imagePleine" alt="Photo en grand">
+  <p id="legendePleine"></p>
+</div>
+
 <div id="editeurFond">
   <div id="editeurBoite">
     <h3 id="editeurLabel">Modifier</h3>
@@ -362,6 +372,10 @@ document.getElementById("editeurSauver").addEventListener("click", () => {
 });
 document.getElementById("editeurAnnuler").addEventListener("click", () => fermerEditeur(null));
 
+document.getElementById("visionneuse").addEventListener("click", () => {
+  document.getElementById("visionneuse").style.display = "none";
+});
+
 async function chargerActivites() {
   const liste = document.getElementById("liste-activites");
   const { data, error } = await supabase.from("activities")
@@ -402,6 +416,11 @@ async function chargerPhotos() {
     const img = document.createElement("img");
     img.alt = "Photo d'une activité de l'AEEMCI"; img.loading = "lazy";
     img.src = supabase.storage.from("galerie").getPublicUrl(f.name).data.publicUrl;
+    img.addEventListener("click", () => {
+      document.getElementById("imagePleine").src = img.src;
+      document.getElementById("legendePleine").textContent = (textes[f.name] || "").replace(/\*/g, "");
+      document.getElementById("visionneuse").style.display = "flex";
+    });
     carte.appendChild(img);
     if (textes[f.name]) {
       const leg = document.createElement("p");
