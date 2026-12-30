@@ -250,7 +250,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <textarea id="descAct" placeholder="Écris la description ici. Mets *un mot* entre étoiles pour le mettre en gras."></textarea>
     <button id="btnAct" type="button">Publier l'activité</button>
     <h3 style="margin-top:26px">Ajouter une photo</h3>
-    <input type="file" id="photoResp" accept="image/*">
+    <input type="file" id="photoResp" accept="image/*,.heic,.heif">
     <label for="legendePhoto">Texte sous la photo</label>
     <textarea id="legendePhoto" placeholder="Exemple : Formation du samedi à Zouan-Hounien"></textarea>
     <button id="btnPhoto" type="button">Envoyer la photo</button>
@@ -275,7 +275,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
       <option value="tresoriere">Trésorière générale, Diallo Mariam</option>
       <option value="tresoriereadj">Trésorière générale adjointe, Tante Fatoumata</option>
     </select>
-    <input type="file" id="photoBureau" accept="image/*">
+    <input type="file" id="photoBureau" accept="image/*,.heic,.heif">
     <div id="zoneRecadrage">
       <p>Déplace la photo avec le doigt, puis ajuste le zoom :</p>
       <div id="rondRecadrage"><img id="imgRecadrage" alt="Aperçu de la photo"></div>
@@ -332,6 +332,7 @@ document.getElementById("btnMenu").addEventListener("click", () => menu.classLis
 menu.querySelectorAll("a").forEach(lien => lien.addEventListener("click", () => menu.classList.remove("ouvert")));
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -342,6 +343,20 @@ const supabase = createClient(
 
 const msgResp = document.getElementById("msgResp");
 function direResp(t, ok) { msgResp.textContent = t; msgResp.style.color = ok ? "green" : "red"; }
+
+async function convertirSiHeic(f) {
+  if (!/heic|heif/i.test((f.type || "") + f.name)) return f;
+  direResp("Conversion de la photo en cours, patiente un peu...", true);
+  try {
+    const blob = await heic2any({ blob: f, toType: "image/jpeg", quality: 0.85 });
+    const convertie = new File([Array.isArray(blob) ? blob[0] : blob], "photo.jpg", { type: "image/jpeg" });
+    direResp("Photo convertie, tu peux continuer.", true);
+    return convertie;
+  } catch (err) {
+    direResp("Conversion impossible pour cette photo, elle sera envoyée telle quelle.", false);
+    return f;
+  }
+}
 
 function formaterTexte(t) {
   let s = (t || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -399,7 +414,7 @@ async function chargerActivites() {
 
 async function listerPhotos() {
   const { data, error } = await supabase.storage.from("galerie")
-    .list("", { limit: 50, sortBy: { column: "created_at", order: "desc" } });
+    .list("", { limit: 1000, sortBy: { column: "created_at", order: "desc" } });
   if (error) return null;
   return (data || []).filter(f => f.id && !f.name.startsWith("bureau-") && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
 }
@@ -625,8 +640,9 @@ function compresserPhoto(fichier) {
 }
 
 document.getElementById("btnPhoto").addEventListener("click", async () => {
-  const f = document.getElementById("photoResp").files[0];
+  let f = document.getElementById("photoResp").files[0];
   if (!f) { direResp("Choisis d'abord une photo.", false); return; }
+  f = await convertirSiHeic(f);
   direResp("Envoi de la photo en cours...", true);
   const legere = await compresserPhoto(f);
   const nom = Date.now() + ".jpg";
@@ -648,7 +664,7 @@ document.getElementById("btnDeco").addEventListener("click", async () => {
 
 async function chargerBureau() {
   const { data } = await supabase.storage.from("galerie")
-    .list("", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
+    .list("", { limit: 1000, sortBy: { column: "created_at", order: "desc" } });
   if (!data) return;
   ["president","vice","vice2","vicefemme","secretaire","secretaireadj1","secretaireadj2","dmo","dmoadj1","dmoadj2","culturel","cultureladj1","cultureladj2","social","socialadj","tresoriere","tresoriereadj"].forEach(role => {
     const motif = new RegExp("^bureau-" + role + "-[0-9]+\\.jpg$");
@@ -669,7 +685,7 @@ async function chargerBureau() {
   });
 }
 
-let imgSource = null, baseEchelle = 1, zoom = 1, decalX = 0, decalY = 0;
+let imgSource = null, fichierBureau = null, baseEchelle = 1, zoom = 1, decalX = 0, decalY = 0;
 const imgApercu = document.getElementById("imgRecadrage");
 function majApercu() {
   if (!imgSource) return;
@@ -679,9 +695,12 @@ function majApercu() {
   imgApercu.style.left = (120 - l / 2 + decalX) + "px";
   imgApercu.style.top = (120 - h / 2 + decalY) + "px";
 }
-document.getElementById("photoBureau").addEventListener("change", e => {
-  const f = e.target.files[0];
+document.getElementById("photoBureau").addEventListener("change", async e => {
+  let f = e.target.files[0];
   if (!f) return;
+  f = await convertirSiHeic(f);
+  fichierBureau = f;
+  imgSource = null;
   const url = URL.createObjectURL(f);
   imgSource = new Image();
   imgSource.onload = () => {
@@ -692,7 +711,11 @@ document.getElementById("photoBureau").addEventListener("change", e => {
     document.getElementById("zoneRecadrage").style.display = "block";
     majApercu();
   };
-  imgSource.onerror = () => direResp("Cette photo ne peut pas être lue, essaie une autre photo.", false);
+  imgSource.onerror = () => {
+    imgSource = null;
+    document.getElementById("zoneRecadrage").style.display = "none";
+    direResp("Photo acceptée. Clique sur Envoyer, elle sera mise en rond automatiquement.", true);
+  };
   imgSource.src = url;
 });
 document.getElementById("zoomBureau").addEventListener("input", e => {
@@ -711,8 +734,16 @@ rond.addEventListener("pointercancel", () => glisse = null);
 
 document.getElementById("btnBureau").addEventListener("click", async () => {
   const role = document.getElementById("posteBureau").value;
-  if (!imgSource) { direResp("Choisis d'abord la photo du membre.", false); return; }
+  if (!imgSource && !fichierBureau) { direResp("Choisis d'abord la photo du membre.", false); return; }
   direResp("Envoi de la photo en cours...", true);
+  if (!imgSource) {
+    const nom2 = "bureau-" + role + "-" + Date.now() + ".jpg";
+    const { error } = await supabase.storage.from("galerie")
+      .upload(nom2, fichierBureau, { contentType: fichierBureau.type || "image/jpeg" });
+    if (error) direResp("Échec de l'envoi de la photo.", false);
+    else { direResp("Photo du membre envoyée !", true); chargerBureau(); }
+    return;
+  }
   const e = baseEchelle * zoom;
   const cote = 240 / e;
   const sx = (imgSource.naturalWidth * e / 2 - 120 - decalX) / e;
