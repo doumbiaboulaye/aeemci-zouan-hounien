@@ -9,90 +9,110 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { font-family:Arial,sans-serif; background:#f5f8f5; color:#26352b; line-height:1.7; }
-header { position:sticky; top:0; z-index:100; background:#063d29; color:white; padding:10px 5%; display:flex; justify-content:space-between; align-items:center; }
+body { font-family:Arial,sans-serif; background:#f2f7f2; color:#26352b; line-height:1.65; }
+a { text-decoration:none; }
+.topbar { background:#021f14; color:white; font-size:13px; padding:8px 5%; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.topbar a { color:white; }
+.topbar .droite a { margin-left:16px; font-weight:bold; }
+.topbar .inscrire { background:#19a84b; padding:5px 16px; border-radius:20px; }
+header { position:sticky; top:0; z-index:100; background:linear-gradient(90deg,#021f14,#063d29); color:white; padding:10px 5%; display:flex; justify-content:space-between; align-items:center; }
 .marque { display:flex; align-items:center; gap:12px; }
-.marque img { width:52px; height:52px; border-radius:50%; object-fit:cover; background:white; }
-.marque h1 { font-size:20px; letter-spacing:2px; line-height:1.2; }
-.marque p { font-size:10px; letter-spacing:1px; color:#e8cd80; }
+.marque img { width:58px; height:58px; border-radius:50%; object-fit:cover; background:white; }
+.marque h1 { font-size:28px; letter-spacing:2px; line-height:1; color:#19c15c; }
+.marque p { font-size:11px; font-style:italic; color:#cfe8d6; }
 #btnMenu { background:none; border:none; color:white; font-size:30px; cursor:pointer; }
 nav { display:none; position:absolute; top:100%; left:0; right:0; background:#063d29; flex-direction:column; padding:10px 5% 20px; }
 nav.ouvert { display:flex; }
-nav a { color:white; text-decoration:none; font-weight:bold; padding:12px 0; border-bottom:1px solid #ffffff22; }
-nav a:hover { color:#e8cd80; }
-.hero { text-align:center; color:white; padding:70px 20px 60px; background:linear-gradient(rgba(6,61,41,.88),rgba(6,61,41,.75)),url("rencontre.jpg") center/cover; }
-.hero img { width:130px; height:130px; border-radius:50%; object-fit:cover; background:white; border:4px solid #e3bd62; }
-.sur-titre { color:#e8cd80; font-size:12px; font-weight:bold; letter-spacing:2px; margin-top:18px; }
-.hero h2 { font-size:34px; line-height:1.25; margin:12px auto; max-width:700px; }
-.hero p.slogan { max-width:600px; margin:0 auto 26px; }
-.boutons { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-.bouton { display:inline-block; padding:13px 26px; border-radius:30px; text-decoration:none; font-weight:bold; }
-.bouton-or { background:#e3bd62; color:#153c29; }
-.bouton-blanc { border:2px solid white; color:white; }
-.piliers { display:grid; grid-template-columns:repeat(2,1fr); background:white; }
-.pilier { text-align:center; padding:22px 10px; border-bottom:3px solid #e3bd62; }
-.pilier strong { display:block; color:#087443; font-size:18px; }
-.pilier span { font-size:13px; }
-.section { padding:60px 6%; text-align:center; }
-.section h2 { color:#087443; font-size:28px; margin-bottom:8px; }
-.trait { width:70px; height:4px; background:#e3bd62; border-radius:2px; margin:0 auto 24px; }
+nav a { color:white; font-weight:bold; padding:12px 0; border-bottom:1px solid #ffffff22; }
+nav a.actif { background:#0a7a3d; border-radius:24px; padding:10px 18px; border:none; }
+.hero { position:relative; color:white; background:linear-gradient(90deg,rgba(2,31,20,.97) 30%,rgba(2,31,20,.55) 65%,rgba(2,31,20,.15)),url("rencontre.jpg") center/cover; padding:64px 6% 90px; }
+.hero h2 { font-size:52px; line-height:1.05; letter-spacing:1px; }
+.hero .slogan2 { font-size:26px; font-style:italic; font-weight:bold; margin:8px 0 16px; }
+.hero p.texte { max-width:520px; font-size:16px; }
+.boutons { display:flex; gap:14px; flex-wrap:wrap; margin-top:26px; }
+.bouton { display:inline-block; padding:13px 26px; border-radius:30px; font-weight:bold; }
+.bouton-vert { background:#19a84b; color:white; }
+.bouton-contour { border:2px solid white; color:white; }
+.rapides { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; padding:0 5%; margin-top:-52px; position:relative; z-index:5; }
+.rapide { background:white; border-radius:16px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.14); color:#26352b; }
+.rapide .icone { font-size:34px; }
+.rapide h3 { font-size:18px; margin:8px 0 4px; }
+.rapide p { font-size:14px; color:#555; }
+.rapide span { color:#0a7a3d; font-weight:bold; font-size:14px; }
+.section { padding:56px 6%; text-align:center; }
+.section h2 { color:#063d29; font-size:30px; margin-bottom:8px; }
+.trait { width:70px; height:4px; background:#19a84b; border-radius:2px; margin:0 auto 24px; }
 .section > p { max-width:780px; margin:10px auto; }
-.fond-vert { background:#eaf3ec; }
-.apropos-flex { display:grid; gap:26px; align-items:center; max-width:1000px; margin:0 auto; text-align:left; }
-.apropos-flex img.photo { width:100%; border-radius:16px; }
-.logo-national { width:90px; display:block; margin:18px auto 0; }
+.fond-vert { background:#e8f3ea; }
+.apropos-grille { display:grid; gap:28px; max-width:1150px; margin:0 auto; text-align:left; }
+.apropos-flex img.photo { width:100%; border-radius:16px; margin-bottom:16px; }
+.logo-national { width:90px; display:block; margin:16px 0 0; }
+.prochaines { background:#e9f6ec; border:1px solid #bfe3ca; border-radius:18px; padding:22px; height:fit-content; }
+.prochaines h3 { color:#063d29; font-size:22px; margin-bottom:16px; }
+.prochaine { display:flex; gap:16px; background:white; border-radius:14px; padding:14px; margin-bottom:14px; align-items:center; }
+.prochaine .jour { text-align:center; color:#0a7a3d; min-width:52px; }
+.prochaine .jour strong { display:block; font-size:28px; line-height:1; }
+.prochaine h4 { font-size:16px; }
+.prochaine p { font-size:14px; color:#555; }
 .cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; margin-top:10px; text-align:left; }
-.carte { background:white; padding:26px 22px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,.07); border-top:4px solid #e3bd62; }
-.carte h3 { color:#087443; margin-bottom:10px; }
+.carte { background:white; padding:26px 22px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,.07); border-top:4px solid #19a84b; }
+.carte h3 { color:#0a7a3d; margin-bottom:10px; }
 .carte .date { color:#999; font-size:13px; margin-bottom:8px; }
 .galerie .carte { padding:10px; border-top:none; }
 .galerie img { width:100%; height:220px; object-fit:cover; border-radius:12px; display:block; cursor:zoom-in; }
 .texte-propre { text-align:left; white-space:pre-line; line-height:1.7; font-size:16px; overflow-wrap:break-word; }
 .legende { padding:12px 10px 6px; }
-.texte-propre strong, .legende strong { color:#087443; }
-.hashtag { color:#087443; font-weight:700; }
+.texte-propre strong, .legende strong { color:#0a7a3d; }
+.hashtag { color:#0a7a3d; font-weight:700; }
 .bloc-titre { color:#063d29; font-size:22px; margin:38px 0 4px; }
 .membre { text-align:center; }
-.membre .rond { width:90px; height:90px; border-radius:50%; background:#087443; color:white; font-size:32px; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+.membre .rond { width:90px; height:90px; border-radius:50%; background:#0a7a3d; color:white; font-size:32px; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
 .membre .poste { color:#b8912f; font-weight:bold; font-size:14px; }
-.membre img.photo-membre { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #e3bd62; margin:0 auto 14px; display:none; }
+.membre img.photo-membre { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid #19a84b; margin:0 auto 14px; display:none; }
 .boite { max-width:560px; margin:10px auto; padding:24px; background:white; border-radius:16px; text-align:left; box-shadow:0 4px 16px rgba(0,0,0,.07); }
 .boite label { display:block; margin-top:14px; font-weight:bold; }
 .boite input, .boite textarea { width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:16px; font-family:Arial,sans-serif; }
 .boite textarea { min-height:110px; line-height:1.6; resize:vertical; }
 #legendePhoto { min-height:90px; }
-.boite button { width:100%; margin-top:16px; padding:13px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
+.boite button { width:100%; margin-top:16px; padding:13px; background:#0a7a3d; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
 .boite button:disabled { opacity:.6; }
 .boite .rouge { background:#b3261e; }
 .message { text-align:center; font-weight:bold; margin-top:14px; }
 .demande { border:1px solid #ddd; border-radius:10px; padding:12px; margin-top:10px; }
 .demande p { font-size:15px; line-height:1.6; overflow-wrap:anywhere; }
-.demande strong { color:#087443; }
+.demande strong { color:#0a7a3d; }
 .demande img { width:100%; height:140px; object-fit:cover; border-radius:10px; }
-.bouton-whatsapp { display:inline-block; background:#25d366; color:white; padding:14px 30px; border-radius:30px; text-decoration:none; font-weight:bold; margin:16px 0; }
-footer { background:#063d29; color:white; text-align:center; padding:34px 15px; font-size:14px; }
-footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; background:white; margin-bottom:12px; }
+.bouton-whatsapp { display:inline-block; background:#25d366; color:white; padding:14px 30px; border-radius:30px; font-weight:bold; margin:16px 0; }
+footer { background:linear-gradient(180deg,#063d29,#021f14); color:white; padding:44px 6% 0; }
+.pied-grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px; text-align:left; }
+.pied-grille img { width:70px; height:70px; border-radius:50%; object-fit:cover; background:white; }
+.pied-grille h3 { font-size:26px; color:#19c15c; }
+.pied-grille h4 { margin-bottom:12px; }
+.pied-grille a { color:#d9ecdf; display:block; padding:4px 0; font-size:14px; }
+.pied-grille p { font-size:14px; color:#d9ecdf; }
+.copyright { border-top:1px solid #ffffff2a; margin-top:34px; padding:16px 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; }
 #zoneRecadrage { display:none; text-align:center; margin-top:14px; }
-#rondRecadrage { width:240px; height:240px; border-radius:50%; overflow:hidden; margin:0 auto; border:3px solid #e3bd62; position:relative; touch-action:none; background:#eee; }
+#rondRecadrage { width:240px; height:240px; border-radius:50%; overflow:hidden; margin:0 auto; border:3px solid #19a84b; position:relative; touch-action:none; background:#eee; }
 #imgRecadrage { position:absolute; max-width:none; cursor:grab; }
 #editeurFond { position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:9999; display:none; padding:14px; }
 #editeurBoite { background:white; color:#26352b; border-radius:16px; padding:16px; height:65vh; max-width:560px; margin:8vh auto 0; display:flex; flex-direction:column; }
-#editeurBoite h3 { color:#087443; margin-bottom:10px; }
+#editeurBoite h3 { color:#0a7a3d; margin-bottom:10px; }
 #editeurTitre { width:100%; font-size:17px; padding:11px; margin-bottom:10px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; }
 #editeurTexte { flex:1; min-height:0; width:100%; font-size:16px; line-height:1.6; padding:12px; border:1px solid #ccc; border-radius:8px; font-family:Arial,sans-serif; resize:none; }
-#editeurBoite button { width:100%; margin-top:10px; padding:12px; background:#087443; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
+#editeurBoite button { width:100%; margin-top:10px; padding:12px; background:#0a7a3d; color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; }
 #editeurAnnuler { background:#777 !important; }
 #visionneuse { position:fixed; inset:0; background:rgba(0,0,0,.95); z-index:9998; display:none; flex-direction:column; align-items:center; padding:50px 16px 30px; overflow-y:auto; }
 #visionneuse img { max-width:100%; max-height:68vh; object-fit:contain; border-radius:10px; flex-shrink:0; }
 #visionneuse p { color:white; text-align:left; margin-top:14px; max-width:600px; width:100%; white-space:pre-line; line-height:1.7; font-size:15px; }
 #fermerVisionneuse { position:fixed; top:14px; right:18px; background:none; border:none; color:white; font-size:34px; cursor:pointer; z-index:1; }
-@media (min-width:800px) {
+@media (min-width:900px) {
   #btnMenu { display:none; }
-  nav { display:flex; position:static; flex-direction:row; gap:22px; padding:0; background:none; }
-  nav a { border:none; padding:0; font-size:14px; }
-  .hero h2 { font-size:46px; }
-  .piliers { grid-template-columns:repeat(4,1fr); }
-  .apropos-flex { grid-template-columns:1fr 1fr; }
+  nav { display:flex; position:static; flex-direction:row; gap:20px; padding:0; background:none; align-items:center; }
+  nav a { border:none; padding:8px 4px; font-size:14px; }
+  .hero { padding:80px 6% 110px; }
+  .hero h2 { font-size:72px; }
+  .hero .slogan2 { font-size:34px; }
+  .apropos-grille { grid-template-columns:1.4fr 1fr; }
 }
 </style>
 </head>
@@ -103,51 +123,54 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <img src="logo-local.png" alt="Logo AEEMCI Zouan-Hounien">
     <div>
       <h1>AEEMCI</h1>
-      <p>SOUS-COMITÉ ZOUAN-HOUNIEN</p>
+      <p>Sous-Comité Zouan-Hounien</p>
     </div>
   </div>
   <button id="btnMenu" aria-label="Ouvrir le menu">☰</button>
   <nav id="menu">
-    <a href="#accueil">Accueil</a>
+    <a class="actif" href="#accueil">🏠 Accueil</a>
     <a href="#apropos">À propos</a>
     <a href="#activites">Activités</a>
     <a href="#galerie">Galerie</a>
     <a href="#bureau">Le Bureau</a>
-    <a href="#inscription">Inscription</a>
-    <a href="#responsable">Responsable</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
 <section id="accueil" class="hero">
-  <img src="logo-local.png" alt="Logo du Sous-Comité Zouan-Hounien">
-  <p class="sur-titre">BIENVENUE SUR NOTRE SITE OFFICIEL</p>
-  <h2>Unis dans la foi, engagés dans le savoir</h2>
-  <p class="slogan">Au service de la communauté, le Sous-Comité de Zouan-Hounien accompagne les élèves et étudiants musulmans dans leur épanouissement intellectuel, moral et spirituel.</p>
+  <h2>AEEMCI</h2>
+  <p class="slogan2">Ensemble pour un avenir meilleur</p>
+  <p class="texte">Ce site a pour objectif de permettre aux membres d'être informés, de découvrir nos activités, de partager nos projets et de contribuer au développement de notre sous-comité.</p>
   <div class="boutons">
-    <a href="#inscription" class="bouton bouton-or">Rejoindre l'AEEMCI</a>
-    <a href="#apropos" class="bouton bouton-blanc">Découvrir</a>
+    <a href="#inscription" class="bouton bouton-vert">👥 Rejoindre l'association →</a>
+    <a href="#apropos" class="bouton bouton-contour">📄 Découvrir plus</a>
   </div>
 </section>
 
-<div class="piliers">
-  <div class="pilier"><strong>Foi</strong><span>Spiritualité</span></div>
-  <div class="pilier"><strong>Savoir</strong><span>Formation</span></div>
-  <div class="pilier"><strong>Fraternité</strong><span>Entraide</span></div>
-  <div class="pilier"><strong>Service</strong><span>Communauté</span></div>
+<div class="rapides">
+  <a class="rapide" href="#activites"><div class="icone">📣</div><h3>Actualités</h3><p>Restez informé des dernières nouvelles.</p><span>Voir plus →</span></a>
+  <a class="rapide" href="#activites"><div class="icone">📅</div><h3>Nos Activités</h3><p>Découvrez nos projets et événements.</p><span>Voir plus →</span></a>
+  <a class="rapide" href="#galerie"><div class="icone">🖼️</div><h3>Galerie</h3><p>Revivez nos moments forts en images.</p><span>Voir plus →</span></a>
+  <a class="rapide" href="#responsable"><div class="icone">👥</div><h3>Espace Membre</h3><p>Accédez à votre espace personnel.</p><span>Se connecter →</span></a>
+  <a class="rapide" href="#bureau"><div class="icone">🤝</div><h3>Le Bureau</h3><p>Découvrez les responsables du sous-comité.</p><span>Voir plus →</span></a>
 </div>
 
 <section id="apropos" class="section">
-  <h2>Qui sommes-nous ?</h2>
+  <h2>À propos de l'AEEMCI</h2>
   <div class="trait"></div>
-  <div class="apropos-flex">
-    <img class="photo" src="formation.jpg" alt="Formation de l'AEEMCI Zouan-Hounien" loading="lazy">
-    <div>
-      <p>L'Association des Élèves et Étudiants Musulmans de Côte d'Ivoire (AEEMCI) est un cadre d'éducation, de formation et de fraternité, présent dans les établissements du pays depuis 1975.</p>
-      <p>Notre Sous-Comité de Zouan-Hounien œuvre pour l'épanouissement intellectuel, moral et spirituel de ses membres, à travers des cours, des formations et des actions au service de la communauté.</p>
+  <div class="apropos-grille">
+    <div class="apropos-flex">
+      <img class="photo" src="formation.jpg" alt="Formation de l'AEEMCI Zouan-Hounien" loading="lazy">
+      <p>L'AEEMCI est une association dynamique et engagée, réunissant des élèves et étudiants autour de valeurs fortes : solidarité, entraide, éducation et développement, présente dans les établissements du pays depuis 1975.</p>
+      <p>Notre mission est de promouvoir l'épanouissement intellectuel, moral et spirituel de nos membres, et de contribuer positivement à notre communauté de Zouan-Hounien.</p>
       <img class="logo-national" src="logo-national.png" alt="Logo national de l'AEEMCI" loading="lazy">
     </div>
+    <aside class="prochaines">
+      <h3>📅 Prochaines Activités</h3>
+      <div id="liste-prochaines"><p>Chargement...</p></div>
+      <a href="#activites" class="bouton bouton-vert" style="display:block;text-align:center;">Voir toutes les activités →</a>
+    </aside>
   </div>
 </section>
 
@@ -170,9 +193,9 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 
   <h3 class="bloc-titre">Présidence</h3>
   <div class="cartes">
-    <article class="carte membre"><div class="rond" id="rond-president">A</div><img class="photo-membre" id="photo-president" alt="Photo du Président"><h3>Doumbia Aboulaye</h3><p class="poste">Président du Sous-Comité</p></article>
+    <article class="carte membre"><div class="rond" id="rond-president">D</div><img class="photo-membre" id="photo-president" alt="Photo du Président"><h3>Doumbia Aboulaye</h3><p class="poste">Président du Sous-Comité</p></article>
     <article class="carte membre"><div class="rond" id="rond-vice">C</div><img class="photo-membre" id="photo-vice" alt="Photo du Vice-Président"><h3>Cissé Hamed</h3><p class="poste">Vice-Président</p></article>
-    <article class="carte membre"><div class="rond" id="rond-vice2">K</div><img class="photo-membre" id="photo-vice2" alt="Photo du 2e Vice-Président"><h3> Kone Moussa</h3><p class="poste">2e Vice-Président</p></article>
+    <article class="carte membre"><div class="rond" id="rond-vice2">K</div><img class="photo-membre" id="photo-vice2" alt="Photo du 2e Vice-Président"><h3>Kone Moussa</h3><p class="poste">2e Vice-Président</p></article>
     <article class="carte membre"><div class="rond" id="rond-vicefemme">?</div><img class="photo-membre" id="photo-vicefemme" alt="Photo de la Vice-Présidente"><h3>À compléter</h3><p class="poste">Vice-Présidente</p></article>
   </div>
 
@@ -187,12 +210,12 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-dmo">D</div><img class="photo-membre" id="photo-dmo" alt="Photo de la DMO"><h3>Doucouré Mariam</h3><p class="poste">DMO</p></article>
     <article class="carte membre"><div class="rond" id="rond-dmoadj1">K</div><img class="photo-membre" id="photo-dmoadj1" alt="Photo du DMO adjoint"><h3>Koné Zié Karim</h3><p class="poste">DMO adjoint</p></article>
-    <article class="carte membre"><div class="rond" id="rond-dmoadj2">?</div><img class="photo-membre" id="photo-dmoadj2" alt="Photo du DMO adjoint"><h3>À compléter</h3><p class="poste">DMO adjoint</p></article>
+    <article class="carte membre"><div class="rond" id="rond-dmoadj2">?</div><img class="photo-membre" id="photo-dmoadj2" alt="Photo du DMO adjoint"><h3>Soumahoro Mariam</h3><p class="poste">DMO adjoint</p></article>
   </div>
 
   <h3 class="bloc-titre">Délégués culturels</h3>
   <div class="cartes">
-    <article class="carte membre"><div class="rond" id="rond-culturel">S</div><img class="photo-membre" id="photo-culturel" alt="Photo du Délégué culturel"><h3> Bamba Ousmane</h3><p class="poste">Délégué culturel</p></article>
+    <article class="carte membre"><div class="rond" id="rond-culturel">S</div><img class="photo-membre" id="photo-culturel" alt="Photo du Délégué culturel"><h3>Bamba Ousmane</h3><p class="poste">Délégué culturel</p></article>
     <article class="carte membre"><div class="rond" id="rond-cultureladj1">F</div><img class="photo-membre" id="photo-cultureladj1" alt="Photo du Délégué culturel adjoint"><h3>Fané Souleymane</h3><p class="poste">Délégué culturel adjoint</p></article>
     <article class="carte membre"><div class="rond" id="rond-cultureladj2">?</div><img class="photo-membre" id="photo-cultureladj2" alt="Photo du Délégué culturel adjoint"><h3>À compléter</h3><p class="poste">Délégué culturel adjoint</p></article>
   </div>
@@ -206,7 +229,7 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
   <h3 class="bloc-titre">Trésorerie</h3>
   <div class="cartes">
     <article class="carte membre"><div class="rond" id="rond-tresoriere">D</div><img class="photo-membre" id="photo-tresoriere" alt="Photo de la Trésorière générale"><h3>Diallo Mariam</h3><p class="poste">Trésorière générale</p></article>
-    <article class="carte membre"><div class="rond" id="rond-tresoriereadj">D</div><img class="photo-membre" id="photo-tresoriereadj" alt="Photo de la Trésorière générale adjointe"><h3> Diakite</h3><p class="poste">Trésorière générale adjointe</p></article>
+    <article class="carte membre"><div class="rond" id="rond-tresoriereadj">T</div><img class="photo-membre" id="photo-tresoriereadj" alt="Photo de la Trésorière générale adjointe"><h3>Diakité </h3><p class="poste">Trésorière générale adjointe</p></article>
   </div>
 </section>
 
@@ -259,21 +282,21 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
     <select id="posteBureau" style="width:100%; padding:12px; margin-top:5px; border:1px solid #ccc; border-radius:8px; font-size:15px;">
       <option value="president">Président, Doumbia Aboulaye</option>
       <option value="vice">Vice-Président, Cissé Hamed</option>
-      <option value="vice2">2e Vice-Président, à compléter</option>
+      <option value="vice2">2e Vice-Président, Kone Moussa</option>
       <option value="vicefemme">Vice-Présidente, à compléter</option>
       <option value="secretaire">Secrétaire général, Fofona Oumar</option>
       <option value="secretaireadj1">Secrétaire général adjoint, Sanogo Yayouss</option>
-      <option value="secretaireadj2">Secrétaire général adjoint, Noukouho</option>
+      <option value="secretaireadj2">Secrétaire général adjoint, Noukouho Aki</option>
       <option value="dmo">DMO, Doucouré Mariam</option>
       <option value="dmoadj1">DMO adjoint, Koné Zié Karim</option>
-      <option value="dmoadj2">DMO adjoint, à compléter</option>
-      <option value="culturel">Délégué culturel, Soumahoro</option>
+      <option value="dmoadj2">DMO adjoint, Soumahoro Mariam</option>
+      <option value="culturel">Délégué culturel, Bamba ousmane</option>
       <option value="cultureladj1">Délégué culturel adjoint, Fané Souleymane</option>
       <option value="cultureladj2">Délégué culturel adjoint, à compléter</option>
       <option value="social">Délégué social, Soro Souleymane</option>
       <option value="socialadj">Délégué social adjoint, Koné Moustapha</option>
       <option value="tresoriere">Trésorière générale, Diallo Mariam</option>
-      <option value="tresoriereadj">Trésorière générale adjointe, Tante Fatoumata</option>
+      <option value="tresoriereadj">Trésorière générale adjointe, Diakité</option>
     </select>
     <input type="file" id="photoBureau" accept="image/*,.heic,.heif">
     <div id="zoneRecadrage">
@@ -304,12 +327,42 @@ footer img { width:64px; height:64px; border-radius:50%; object-fit:cover; backg
 </main>
 
 <footer>
-  <img src="logo-local.png" alt="Logo AEEMCI" loading="lazy">
-  <p><strong>AEEMCI</strong> | Sous-Comité Zouan-Hounien</p>
-  <p>Unis dans la foi, engagés dans le savoir.</p>
-  <p style="color:#d4af37; font-weight:bold; margin-top:8px;">AEEMCI, pour une identité islamique !</p>
-</footer>
-
+  <div class="pied-grille">
+    <div>
+      <img src="logo-local.png" alt="Logo AEEMCI" loading="lazy">
+      <h3>AEEMCI</h3>
+      <p><em>Ensemble pour un avenir meilleur</em></p>
+      <p style="margin-top:10px;">Sous-Comité de Zouan-Hounien</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <a href="#accueil">› Accueil</a>
+      <a href="#apropos">› À propos</a>
+      <a href="#activites">› Activités</a>
+      <a href="#galerie">› Galerie</a>
+      <a href="#contact">› Contact</a>
+    </div>
+    <div>
+      <h4>Nos services</h4>
+      <a href="#inscription">› Adhésion</a>
+      <a href="#inscription">› Inscription en ligne</a>
+      <a href="#bureau">› Le Bureau</a>
+      <a href="#responsable">› Espace membre</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📍 Zouan-Hounien, Côte d'Ivoire</p>
+      <a href="https://wa.me/2250507025651">💬 WhatsApp :+22505 07 02 56 51</a>  
+      </div>
+    </div>
+  <div class="copyright">
+   <span>©2026 AEEMCI Sous-Comité Zouan-Hounien. Tous droits reservés</span>
+   <span>Unis pour le progrès🤍</span>
+   </div>
+   <p style="text-align:center; color:#7ee2a3;font-weight:bold;font-size:17px;padding:18px 0 26px;">AEEMCI, pour une identité islamique!</p>
+    
+  </footer>
+  
 <div id="visionneuse">
   <button id="fermerVisionneuse" aria-label="Fermer">✕</button>
   <img id="imagePleine" alt="Photo en grand">
@@ -395,11 +448,20 @@ document.getElementById("visionneuse").addEventListener("click", () => {
 
 async function chargerActivites() {
   const liste = document.getElementById("liste-activites");
+  const prochaines = document.getElementById("liste-prochaines");
   const { data, error } = await supabase.from("activities")
     .select("id, title, description, created_at")
     .order("created_at", { ascending: false }).limit(20);
-  if (error) { liste.textContent = "Impossible de charger les activités pour le moment."; return; }
-  if (!data.length) { liste.textContent = "Aucune activité publiée pour le moment."; return; }
+  if (error) {
+    liste.textContent = "Impossible de charger les activités pour le moment.";
+    prochaines.textContent = "Impossible de charger.";
+    return;
+  }
+  if (!data.length) {
+    liste.textContent = "Aucune activité publiée pour le moment.";
+    prochaines.textContent = "Aucune activité pour le moment.";
+    return;
+  }
   liste.replaceChildren();
   data.forEach(a => {
     const carte = document.createElement("article"); carte.className = "carte";
@@ -409,6 +471,22 @@ async function chargerActivites() {
     const desc = document.createElement("p"); desc.className = "texte-propre";
     desc.innerHTML = formaterTexte(a.description || "");
     carte.append(titre, date, desc); liste.appendChild(carte);
+  });
+  prochaines.replaceChildren();
+  data.slice(0, 2).forEach(a => {
+    const d = new Date(a.created_at);
+    const div = document.createElement("div"); div.className = "prochaine";
+    const jour = document.createElement("div"); jour.className = "jour";
+    const num = document.createElement("strong"); num.textContent = d.getDate();
+    const mois = document.createElement("span");
+    mois.textContent = d.toLocaleDateString("fr-FR", { month:"short" });
+    jour.append(num, mois);
+    const infos = document.createElement("div");
+    const titre = document.createElement("h4"); titre.textContent = a.title || "Activité";
+    const lieu = document.createElement("p"); lieu.textContent = "📍 Zouan-Hounien";
+    infos.append(titre, lieu);
+    div.append(jour, infos);
+    prochaines.appendChild(div);
   });
 }
 
